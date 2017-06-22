@@ -115,7 +115,7 @@ or by setting the parameter `CACHE` to `True` in either a parameters file or in 
 
 There are currently three optional extras for use with the cache:
 
-### 1. Fitness Lookup
+### Fitness Lookup
 
 This is the default case when caching is activated. Individuals which have already been evaluated have their previous fitness read directly from the cache, thus saving fitness evaluations. Fitness lookup can be de-activated with:
 
@@ -123,7 +123,7 @@ This is the default case when caching is activated. Individuals which have alrea
 
 or by setting the parameter `LOOKUP_FITNESS` to `False` in either a parameters file or in the params dictionary.
 
-### 2. Fitness Penalty
+### Fitness Penalty
 
 Individuals which have already been evaluated (i.e. duplicate individuals) are given a default bad fitness. The fitness to be assigned is the default fitness value specified in the fitness function. This parameter can be activated with the argument:
 
@@ -131,7 +131,7 @@ Individuals which have already been evaluated (i.e. duplicate individuals) are g
 
 or by setting the parameter `LOOKUP_BAD_FITNESS` to `True` in either a parameters file or in the params dictionary.
 
-### 3. Mutate Duplicates
+### Mutate Duplicates
 
 Individuals which have already been evaluated (i.e. duplicate individuals) are mutated to produce new unique individuals which have not been encountered yet by the search process. This parameter can be activated with the argument:
 
