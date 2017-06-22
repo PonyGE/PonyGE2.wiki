@@ -4,13 +4,16 @@ Welcome to the PonyGE2 wiki!
    1. [[Requirements|Introduction#requirements]]
    2. [[Running PonyGE2|Introduction#running-ponyge2]]
    3. [[About PonyGE|Introduction#about-ponyge2]]
+
 2. [[Evolutionary Parameters]]
+
 3. [[Grammars]]
    1. [[Recursion|Grammars#recursion]]
    2. [[Writing Grammars|Grammars#writing-grammars]]
    3. [[Variable Ranges in Grammars|Grammars#variable-ranges-in-grammars]]
    4. [[Grammar Files|Grammars#grammar-files]]
    5. [[A Note on Unit Productions|Grammars#a-note-on-unit-productions]]
+
 4. [[Representation]]
    1. [[Linear Genome Representation|Representation#linear-genome-representation]]
       1. [[Codon Size|Representation#codon-size]]
@@ -19,14 +22,18 @@ Welcome to the PonyGE2 wiki!
       4. [[Invalid Individuals|Representation#invalid-individuals]]
    2. [[Derivation Tree Representation|Representation#derivation-tree-representation]]
       1. [[Intelligent Operations|Representation#intelligent-operations]]
+
 5. [[Bloat]]
    1. [[Max Tree Depth|Bloat#max-tree-depth]]
    2. [[Max Tree Nodes|Bloat#max-tree-nodes]]
    3. [[Max Genome Length|Bloat#max-genome-length]]
+
 6. [[Population Options]]
    1. [[Population Size|Population-Options#population-size]]
    2. [[Generations|Population-Options#generations]]
+
 7. [[Search Options]]
+
 8. [[Initialisation]]
    1. [[Genome|Initialisation#genome]]
       1. [[Random|Initialisation#random]]
@@ -34,9 +41,11 @@ Welcome to the PonyGE2 wiki!
       1. [[Random|Initialisation#random-1]]
       2. [[Ramped Half-Half|Initialisation#ramped-half-half]]
       3. [[Position Independent Grow (PI Grow)|Initialisation#position-independent-grow-pi-grow]]
+
 9. [[Selection]]
    1. [[Tournament|Selection#tournament]]
    2. [[Truncation|Selection#truncation]]
+
 10.[[Variation]]
    1. [[Crossover|Variation#crossover]]
       1. [[Fixed Onepoint|Variation#fixed-onepoint]]
@@ -49,6 +58,7 @@ Welcome to the PonyGE2 wiki!
       2. [[Int Flip Per Ind|Variation#int-flip-per-ind]]
       3. [[Subtree|Variation#subtree-1]]
       4. [[Mutation Events|Variation#mutation-events]]
+
 11.[[Evaluation]]
    1. [[Fitness Functions|Evaluation#fitness-functions]]
       1. [[Error Metrics|Evaluation#error-metrics]]
@@ -59,9 +69,11 @@ Welcome to the PonyGE2 wiki!
       1. [[Fitness Lookup|Evaluation#fitness-lookup]]
       2. [[Fitness Penalty|Evaluation#fitness-penalty]]
       3. [[Mutate Duplicates|Evaluation#mutate-duplicates]]
+
 12.[[Replacement]]
    1. [[Generational|Replacement#generational]]
    2. [[Steady State|Replacement#steady-state]]
+
 13.[[Example Problems]]
     1. [[String-match|Example-Problems#string-match]]
     2. [[Regression|Example-Problems#regression]]
@@ -71,12 +83,15 @@ Welcome to the PonyGE2 wiki!
     6. [[Program synthesis|Example-Problems#program-synthesis]]
     7. [[Genetic Improvement of Regex Runtime Performance|Example-Problems#genetic-improvement-of-regex-runtime-performance]]
     8. [[Adding New Problems|Example-Problems#adding-new-problems]]
+
 14.[[Seeding]]
    1. [[Seeding GE runs with Target Solutions|Seeding#seeding-ge-runs-with-target-solutions]]
    2. [[Re-creating PonyGE2 Runs|Seeding#re-creating-ponyge2-runs]]
+
 15.[[Scripts]]
    1. [[Basic Experiment Manager|Scripts#basic-experiment-manager]]
    2. [[Post-Run Analysis|Scripts#post-run-analysis]]
    3. [[GE LR Parser|Scripts#ge-lr-parser]]
    4. [[Seeding GE Runs with Target Solutions|Scripts#seeding-ge-runs-with-target-solutions]]
+
 16.[[References]]
