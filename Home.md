@@ -74,7 +74,7 @@ Welcome to the PonyGE2 wiki!
    1. [[Generational|Replacement#generational]]
    2. [[Steady State|Replacement#steady-state]]
 
-13.[[Example Problems]]
+13.[[Example-Problems]]
     1. [[String-match|Example-Problems#string-match]]
     2. [[Regression|Example-Problems#regression]]
     3. [[Classification|Example-Problems#classification]]
