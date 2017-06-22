@@ -6,6 +6,7 @@ Welcome to the PonyGE2 wiki!
    3. [[About PonyGE|Introduction#about-ponyge2]]
 
 2. [[Evolutionary Parameters]]
+   1. [[Adding New Parameters|Evolutionary-Parameters#adding-new-parameters]]
 
 3. [[Grammars]]
    1. [[Recursion|Grammars#recursion]]
