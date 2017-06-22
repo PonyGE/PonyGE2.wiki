@@ -10,7 +10,7 @@ Seven example problems are currently provided:
 
 A brief description is given below of each problem, along with the command-line arguments necessary to call each problem. The developers of PonyGE2 encourage users to test out the various different operators and options available within PonyGE2 using these example problems in order to gain an appreciation of how they work.
 
-## <a name="stringmatch"></a>String-match
+## String-match
 ---------------
 
 The grammar specifies words as lists of vowels and consonants along with special characters. The aim is to match a target string.
