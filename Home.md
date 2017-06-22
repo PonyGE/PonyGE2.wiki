@@ -74,7 +74,7 @@ Welcome to the PonyGE2 wiki!
    1. [[Generational|Replacement#generational]]
    2. [[Steady State|Replacement#steady-state]]
 
-13.[[Example-Problems]]
+13.[[Example Problems]]
     1. [[String-match|Example-Problems#string-match]]
     2. [[Regression|Example-Problems#regression]]
     3. [[Classification|Example-Problems#classification]]
@@ -86,6 +86,10 @@ Welcome to the PonyGE2 wiki!
 
 14.[[Seeding]]
    1. [[Seeding GE runs with Target Solutions|Seeding#seeding-ge-runs-with-target-solutions]]
+      1. [[Seeding Runs with a Single Target Solution|Seeding#1-seeding-runs-with-a-single-target-solution]]
+      2. [[Seeding Runs with One or More Target Solutions|Seeding#2-seeding-runs-with-one-or-more-target-solutions]]
+      3. [[Initialisation|Seeding#initialisation]]
+      4. [[Examples|Seeding#examples]]
    2. [[Re-creating PonyGE2 Runs|Seeding#re-creating-ponyge2-runs]]
 
 15.[[Scripts]]
