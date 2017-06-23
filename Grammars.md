@@ -50,6 +50,8 @@ Grammars are parsed using regular expressions. Examples on parsing some of gramm
 
 # Special Grammars: expressions vs code
 
+Grammars are inextricably linked to [[fitness functions|Evaluation#fitness-functions]] in GE. 
+
 ## Expressions
 
 Many users of GP systems will be familiar with regression and symbolic expressions. These expressions are essentially single-line equations that can be evaluated in order to capture their output. The key term here is "evaluate". With many GE applications, phenotypic solutions can be evaluated using Python's built-in `eval()` statement. This statement will take a string input and will attempt to evaluate the output of the string by parsing it into a Python expression, evaluate the expression, and return the output. For example, let us define a variable `x = 3`. Now, consider the following expression s, which is saved as a string:
@@ -79,6 +81,24 @@ Note that the expression evaluated correctly, as `x` was defined as a local vari
   
 The `eval()` statement is used by PonyGE2 to evaluate symbolic expressions in a number of fitness functions, such as those in supervised learning. 
 
+## Code
+
+Arguably the most powerful feature of GE is its ability to generate arbitrary phenotype strings in an arbitrary language. In particular, this allows GE to generate _programs_ (or pieces of code) in an arbitrary language.
+
+Programs differ from most traditional grammar outputs in a number of ways:
+
+1. Phenotype outputs in the form of code typically span multiple lines,
+2. Many languages (e.g. Python) use indentation as a necessary part of the code structure. Others use indentation simply for readability.
+3. Whereas evaluable expressions merely reduce down to an output, executed code can have both phenotypic effects (e.g. performing actions, calling external functions, etc.) _and_ output returns. 
+
+Provision has been made in the PonyGE2 grammar parser (`representation.grammar.Grammar.read_bnf_file`) for all of these points through the use of specialised flags. Saving a grammar file with 
+the extension `".pybnf"` rather than the traditional `".bnf"` will activate 
+additional functionality for code-generating grammars
+ 
+### File convention
+
+The first step in writing a grammar to produce code output is appropriately 
+naming the grammar
 
 # Variable ranges in grammars
 
