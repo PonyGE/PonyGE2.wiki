@@ -91,7 +91,7 @@ Programs differ from most traditional grammar outputs in a number of ways:
 
 1. Phenotype outputs in the form of code typically span multiple lines,
 2. Many languages (e.g. Python) use indentation as a necessary part of the code structure. Others use indentation simply for readability.
-3. Whereas expressions are evaluable, code must be _executed_ in order to exert some phenotypic effects (e.g. performing actions, calling external functions, etc.) or to provide some output returns. (Note that in this documentation we discuss the execution of _*Python*_ code specifically. Other languages may require specialised execution environments.)
+3. Whereas expressions are evaluable, code must be _executed_ in order to exert some phenotypic effects (e.g. performing actions, calling external functions, etc.) or to provide some output returns. (Note that in this documentation we discuss the execution of __*Python*__ code specifically. Other languages may require specialised execution environments.)
 
 While the execution/evaluation of the code phenotype (i.e. point 3 above) is handled in the [[fitness function|Evaluation#fitness-functions]], provision has been made in PonyGE2 for these first two points through the use of specialised flags. Saving a grammar file with the extension `".pybnf"` rather than the traditional `".bnf"` will automatically activate additional functionality for code-generating grammars through the use of PonyGE2's Python filter (the Python filter can be found at `utilities.representation.python_filter`). This Python filter is automatically called during the mapping process and converts a single-line phenotype string into a multi-line, correctly indented code string. This code string can then be executed using Python's built-in `exec()` statement (rather than the `eval()` statement discussed in [[expressions|Grammars#expressions]] above). 
 
@@ -115,7 +115,7 @@ This string is a complete program, and can be executed using Python's built-in `
     
     >>> Hello
 
-*__NOTE__ that just like normal code, code phenotype strings need to contain calls to any functions that are defined therein.*
+*__NOTE__ that just like normal code, code phenotype strings may need to contain calls to any functions that are defined therein.*
 
 ### New Lines
 
