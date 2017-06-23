@@ -50,16 +50,16 @@ Grammars are parsed using regular expressions. Examples on parsing some of gramm
 
 # Special Grammars: expressions vs code
 
-Grammars are inextricably linked to [[fitness functions|Evaluation#fitness-functions]] in GE. 
+Grammars are inextricably linked to [[fitness functions|Evaluation#fitness-functions]] in GE. The following sections will refer to relevant fitness evaluation documentation.
 
 ## Expressions
 
-Many users of GP systems will be familiar with regression and symbolic expressions. These expressions are essentially single-line equations that can be evaluated in order to capture their output. The key term here is "evaluate". With many GE applications, phenotypic solutions can be evaluated using Python's built-in `eval()` statement. This statement will take a string input and will attempt to evaluate the output of the string by parsing it into a Python expression, evaluate the expression, and return the output. For example, let us define a variable `x = 3`. Now, consider the following expression s, which is saved as a string:
+Many users of GP systems will be familiar with regression and symbolic expressions. These expressions are essentially single-line equations that can be evaluated in order to capture their output. The key term here is "evaluate". With many GE applications, phenotypic solutions can be evaluated using Python's built-in `eval()` statement. This statement will take a string input and will attempt to evaluate the output of the string by parsing it into a Python expression, evaluate the expression, and return the output. For example, let us define a local variable `x = 3`. Now, consider the following expression `s`, which is saved as a string:
   
     x = 3
     s = "5 + x"
 
-Note that `s` is a string. If `"5 + x"` were not a string, `s` would merely be stored as the sum of the two numbers, since x is stored as an `int`. 
+Note that `s` is a string. If `"5 + x"` were not a string, `s` would merely be stored as the sum of the two numbers, since x is a local variable stored as an `int`. 
 
     print(x, type(x))
     
@@ -79,7 +79,9 @@ Now, we can evaluate this expression in Python in order to capture the output. U
 
 Note that the expression evaluated correctly, as `x` was defined as a local variable. When attempting to evaluate the string `s`, Python encountered the variable call `x` within `s`, and since `x` is defined as a local variable, `s` is capable of being evaluated. Knowing this, it is possible to write a grammar which contains references to local and global variables that are either defined or imported into your fitness function. When evaluating your phenotype string, Python will then use these variables if they appear in the string to be evaluated. 
   
-The `eval()` statement is used by PonyGE2 to evaluate symbolic expressions in a number of fitness functions, such as those in supervised learning. 
+The `eval()` statement is used by PonyGE2 to evaluate symbolic expressions in a number of fitness functions, such as those in supervised learning. See the supervised learning fitness functions and grammars for more examples of this functionality.
+
+*__NOTE__ that locally or globally defined variables or functions can be referenced and accessed directly by expressions at the time of evaluation.*
 
 ## Code
 
@@ -89,16 +91,46 @@ Programs differ from most traditional grammar outputs in a number of ways:
 
 1. Phenotype outputs in the form of code typically span multiple lines,
 2. Many languages (e.g. Python) use indentation as a necessary part of the code structure. Others use indentation simply for readability.
-3. Whereas evaluable expressions merely reduce down to an output, executed code can have both phenotypic effects (e.g. performing actions, calling external functions, etc.) _and_ output returns. 
+3. Whereas expressions are evaluable, code must be _executed_ in order to exert some phenotypic effects (e.g. performing actions, calling external functions, etc.) or to provide some output returns. 
 
-Provision has been made in the PonyGE2 grammar parser (`representation.grammar.Grammar.read_bnf_file`) for all of these points through the use of specialised flags. Saving a grammar file with 
-the extension `".pybnf"` rather than the traditional `".bnf"` will activate 
-additional functionality for code-generating grammars
- 
-### File convention
+While the execution/evaluation of the code phenotype (i.e. point 3 above) is handled in the [[fitness function|Evaluation#fitness-functions]], provision has been made in PonyGE2 for these first two points through the use of specialised flags. Saving a grammar file with the extension `".pybnf"` rather than the traditional `".bnf"` will activate additional functionality for code-generating grammars through the use of PonyGE2's Python filter (the Python filter can be found at `utilities.representation.python_filter`). This python filter is called during the mapping process and converts a single-line phenotype string into a multi-line, correctly indented, code string. This code string can then be executed using Python's built-in `exec()` statement (rather than the `eval()` statement discussed in [[expressions|Grammars#expressions]] above). 
 
-The first step in writing a grammar to produce code output is appropriately 
-naming the grammar
+The most important of these flags is the ability to both generate new lines and to reliably indent and dedent code blocks. Both of these are done through the use of curly brackets and colons.
+
+### Indentation
+
+To create a new line and open an indented code block, open a new indentation block with an opening curly bracket followed by a colon: `{:`. To close the previous code block and then de-dent back to the original indentation level, simply close the previous indentation block with a colon followed by a closing curly bracket: `:}`. An example phenotype code string (generated by a grammar with a `.pybnf` extension) is shown below:
+
+    s = "def print_arg(arg):{:print(arg:}"
+    
+Since the grammar file used the `.pybnf` extension rather than the traditional `.bnf` extension, PonyGE2's Python filter is automatically used to parse the phenotype _before_ evaluation. The parsed phenotype string then becomes:
+
+    s = "def print_hello():
+             print('Hello')"
+
+This string is a complete program, and can be executed using Python's built-in `exec()` module:
+
+    exec(s)
+    
+    >>> Hello
+
+### New Lines
+
+Since opening a new indentation block with `{:` creates a new line, one simply needs to create a complete empty indentation block `{::}` in order to create a new line. This can be seen in the following example:
+
+    s = "arg = 'Hello World!'{::}def print_arg(arg):{:print(arg:}"
+    
+When automatically parsed through PonyGE2's Python filter, this phenotype string becomes:
+
+    s = "arg = 'Hello World!'
+         def print_arg(arg):
+             print(arg)"
+
+This string is a complete program, which can then be executed:
+
+    exec(s)
+    
+    >>> Hello World!
 
 # Variable ranges in grammars
 
