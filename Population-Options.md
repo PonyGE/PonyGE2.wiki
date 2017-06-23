@@ -1,6 +1,6 @@
 There are a number of parameters within PonyGE2 for controlling overall populations.
 
-## Population Size
+# Population Size
 
 The population size controls the total number of individuals to be generated at each generation. The default value is 500. This value can be changed with the argument:
 
@@ -10,7 +10,7 @@ or by setting the parameter `POPULATION_SIZE` to `[INT]` in either a parameters 
 
 Higher population sizes can improve performance on difficult problems, but require more computational effort and may lead to premature convergence.
 
-## Generations
+# Generations
 
 The number of generations the evolutionary algorithm will run for. The default value is 50. This value can be changed with the argument:
 
