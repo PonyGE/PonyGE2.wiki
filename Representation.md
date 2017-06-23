@@ -1,11 +1,11 @@
 # Linear Genome Representation
 ------------------------------
 
-Canonical Grammatical Evolution uses linear genomes (also called chromosomes) to encode genetic information [O'Neill & Ryan, 2003]. These linear genomes are then mapped via the use of a formal BNF-style grammar to produce a phenotypic output. All individuals in PonyGE2 have an associated linear genome which can be used to exactly reproduce that individual.
+Canonical Grammatical Evolution uses linear genomes (also called chromosomes) to encode genetic information [[O'Neill & Ryan, 2003|References]]. These linear genomes are then mapped via the use of a formal BNF-style grammar to produce a phenotypic output. All individuals in PonyGE2 have an associated linear genome which can be used to exactly reproduce that individual.
 
 PonyGE2 contains a number of operators that manage linear genomes. These are discussed in later sections.
 
-*__NOTE__ that in general the use of a linear genome does not allow for "intelligent" operations. Although intelligent linear genome operators exist, e.g. [Byrne et al., 2009], they are not implemented here as similar functions can be performed in a simpler manner using derivation-tree based operations.*
+*__NOTE__ that in general the use of a linear genome does not allow for context-aware (or "intelligent") operations. Although intelligent linear genome operators exist, e.g.* [[Byrne *et al.*, 2009|References]], *they are not implemented here as similar functions can be performed in a more intuitive manner using derivation-tree based operations.*
 
 ## Codon Size
 
@@ -17,28 +17,28 @@ or by setting the parameter `CODON_SIZE` to `[INT]` in either a parameters file 
 
 ## Genotype-Phenotype Mapping Process
 
-The genotype is used to map the start symbol as defined in the Grammar onto terminals by reading codons to generate a corresponding integer value, from which an appropriate production rule is selected by using the following mapping function:
+The genotype is used to map the start symbol as defined in the grammar onto terminals by reading codons to generate a corresponding integer value, from which an appropriate production rule is selected by using the following mapping function:
 
-    Rule = c mod r
+    Rule = c % r
 
-where `c` is the codon integer value, and `r` is the number of rule choices for the current non-terminal symbol.
+where `c` is the codon integer value, `r` is the number of rule choices for the current non-terminal symbol, and `%` is the modulus rule (also called the mod rule).
 
-Consider the following rule from the given grammar, i.e., given the non-terminal `<op>`, which describes the set of mathematical operators that can be used, there are four production rules to select from. As can be seen, the choices are effectively labelled with integers counting from zero.
+Consider the following rule from a hypothetical grammar. Given the non-terminal `<op>`, which describes the set of mathematical operators that can be used elsewhere in the grammar, there are four production rules to select from. As can be seen, the choices are effectively labelled with integers counting from zero.
 
-        <op> ::= + (0)
-               | - (1)
-               | * (2)
-               | / (3)
+        <op> ::= +    (0)
+               | -    (1)
+               | *    (2)
+               | /    (3)
 
-If we assume the codon being read produces the integer 6, then
+If we assume the codon being read produces the integer 6, then:
 
-    6 mod 4 = 2
+    6 % 4 = 2
 
 would select rule (2) `*`. Therefore, the non-terminal `<op>` is replaced with the terminal `*` in the derivation string. Each time a production rule has to be selected to transform a non-terminal, another codon is read. In this way the system traverses the genome.
 
 ## Wrapping
 
-During the genotype-to-phenotype mapping process, it is possible for the genome to run out of codons before the mapping process has terminated. In this case, a *wrapping* operator can applied which results in the mapping process re-reading the genome again from the start (i.e. wrapping past the end of the genome back to the beginning). As such, codons are reused when wrapping occurs. This is quite an unusual approach in evolutionary algorithms as it is entirely possible for certain codons to be used two or more times depending on the number of wraps specified. This technique of wrapping the individual draws inspiration from the gene-overlapping phenomenon that has been observed in many organisms [Lewin, 2000]. GE works with or without wrapping, and wrapping has been shown to be useful on some problems [O'Neill & Ryan, 2003], however, it does come at the cost of introducing functional dependencies between codons that would not otherwise arise.
+During the genotype-to-phenotype mapping process, it is possible for the genome to run out of codons before the mapping process has terminated. In this case, a *wrapping* operator can applied which results in the mapping process re-reading the genome again from the start (i.e. wrapping past the end of the genome back to the beginning). As such, codons are reused when wrapping occurs. This is quite an unusual approach in evolutionary algorithms as it is entirely possible for certain codons to be used two or more times depending on the number of wraps specified. This technique of wrapping the individual draws inspiration from the gene-overlapping phenomenon that has been observed in many organisms [[Lewin, 2000|References]]. GE works with or without wrapping, and wrapping has been shown to be useful on some problems [[O'Neill & Ryan, 2003|References]], however, it does come at the cost of introducing functional dependencies between codons that would not otherwise arise.
 
 By default, wrapping in PonyGE2 is not used (i.e. the `MAX_WRAPS` parameter is set to 0). This can be changed with the argument:
 
