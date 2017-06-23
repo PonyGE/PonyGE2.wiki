@@ -18,7 +18,7 @@ By default in PonyGE2, genomes of length 200 codons are generated when using ran
 
 or by setting the parameter `INIT_GENOME_LENGTH` to `[INT]` in either a parameters file or in the params dictionary, where `[INT]` is an integer which specifies the length of genomes to be initialised.
 
-*__NOTE__ that random genome initialisation in Grammatical Evolution should be used with caution as poor grammar design can have a negative impact on the quality of randomly initialised solutions due to the inherent bias capabilities of GE* [[[Fagan et al., 2016|References], [Nicolau & Fenton, 2016|References]]].
+*__NOTE__ that random genome initialisation in Grammatical Evolution should be used with caution as poor grammar design can have a negative impact on the quality of randomly initialised solutions due to the inherent bias capabilities of GE* [[[Fagan et al., 2016|References]]; [[Nicolau & Fenton, 2016|References]]].
 
 ## Derivation Tree
 
@@ -66,7 +66,7 @@ By default in PonyGE, initialisation ramping _begins_ at a depth where sufficien
 
 or by setting the parameter `MIN_INIT_TREE_DEPTH` to `[INT]` in either a parameters file or in the params dictionary, where `[INT]` is an integer which specifies the minimum depth from which derivation trees are to be initialised.
 
-*__NOTE__ that RHH initialisation with the use of a grammar-based mapping process such as GE can potentially result in a high number of duplicate individuals in the initial generation, resulting from a potentially high number of very small solutions* [[[Nicolau & Fenton, 2016|References], [Fagan et al., 2016|References]]]. *As such, caution is advised when using RHH initialisation in grammar-based systems, as particular care needs to be given to grammar design in order to minimise this effect* [[[Fagan et al., 2016|References]]].
+*__NOTE__ that RHH initialisation with the use of a grammar-based mapping process such as GE can potentially result in a high number of duplicate individuals in the initial generation, resulting from a potentially high number of very small solutions* [[[Nicolau & Fenton, 2016|References]]; [[Fagan et al., 2016|References]]]. *As such, caution is advised when using RHH initialisation in grammar-based systems, as particular care needs to be given to grammar design in order to minimise this effect* [[[Fagan et al., 2016|References]]].
 
 ### Position Independent Grow (PI Grow)
 

@@ -13,7 +13,7 @@ Given these two parents, the crossover probability defines the probability that 
 
 or by setting the parameter `CROSSOVER_PROBABILITY` to `[NUM]` in either a parameters file or in the params dictionary, where `[NUM]` is a float between 0 and 1. The default value for crossover is 0.75 (i.e. two selected parent individuals have a 75% chance of having genetic material crossed over between them).
 
-Unlike canonical Genetic Programming [[[Koza, 1992|References]]], crossover in Grammatical Evolution always produces **two children** given two parents [[[O'Neill *et al.*, 2003|References]]]. However, this is not a requirement for PonyGE2; the user is free to add new crossover operators producing as many children as desired.
+Unlike canonical Genetic Programming [[[Koza, 1992|References]]], crossover in Grammatical Evolution always produces **two children** given two parents [[[O'Neill et al., 2003|References]]]. However, this is not a requirement for PonyGE2; the user is free to add new crossover operators producing as many children as desired.
 
 There are currently four linear genome crossover operators implemented in PonyGE2:
 
