@@ -1,11 +1,11 @@
 # Linear Genome Representation
 ------------------------------
 
-Canonical Grammatical Evolution uses linear genomes (also called chromosomes) to encode genetic information [[O'Neill & Ryan, 2003|References]]. These linear genomes are then mapped via the use of a formal BNF-style grammar to produce a phenotypic output. All individuals in PonyGE2 have an associated linear genome which can be used to exactly reproduce that individual.
+Canonical Grammatical Evolution uses linear genomes (also called chromosomes) to encode genetic information [[[O'Neill & Ryan, 2003|References]]]. These linear genomes are then mapped via the use of a formal BNF-style grammar to produce a phenotypic output. All individuals in PonyGE2 have an associated linear genome which can be used to exactly reproduce that individual.
 
 PonyGE2 contains a number of operators that manage linear genomes. These are discussed in later sections.
 
-*__NOTE__ that in general the use of a linear genome does not allow for context-aware (or "intelligent") operations. Although intelligent linear genome operators exist, e.g.* [[Byrne *et al.*, 2009|References]], *they are not implemented here as similar functions can be performed in a more intuitive manner using derivation-tree based operations.*
+*__NOTE__ that in general the use of a linear genome does not allow for context-aware (or "intelligent") operations. Although intelligent linear genome operators exist, e.g.* [[[Byrne *et al.*, 2009|References]]], *they are not implemented here as similar functions can be performed in a more intuitive manner using derivation-tree based operations.*
 
 ## Codon Size
 
@@ -38,7 +38,7 @@ would select rule (2) `*`. Therefore, the non-terminal `<op>` is replaced with t
 
 ## Wrapping
 
-During the genotype-to-phenotype mapping process, it is possible for the genome to run out of codons before the mapping process has terminated. In this case, a *wrapping* operator can applied which results in the mapping process re-reading the genome again from the start (i.e. wrapping past the end of the genome back to the beginning). As such, codons are reused when wrapping occurs. This is quite an unusual approach in evolutionary algorithms as it is entirely possible for certain codons to be used two or more times depending on the number of wraps specified. This technique of wrapping the individual draws inspiration from the gene-overlapping phenomenon that has been observed in many organisms [[Lewin, 2000|References]]. GE works with or without wrapping, and wrapping has been shown to be useful on some problems [[O'Neill & Ryan, 2003|References]], however, it does come at the cost of introducing functional dependencies between codons that would not otherwise arise.
+During the genotype-to-phenotype mapping process, it is possible for the genome to run out of codons before the mapping process has terminated. In this case, a *wrapping* operator can applied which results in the mapping process re-reading the genome again from the start (i.e. wrapping past the end of the genome back to the beginning). As such, codons are reused when wrapping occurs. This is quite an unusual approach in evolutionary algorithms as it is entirely possible for certain codons to be used two or more times depending on the number of wraps specified. This technique of wrapping the individual draws inspiration from the gene-overlapping phenomenon that has been observed in many organisms [[[Lewin, 2000|References]]]. GE works with or without wrapping, and wrapping has been shown to be useful on some problems [[[O'Neill & Ryan, 2003|References]]], however, it does come at the cost of introducing functional dependencies between codons that would not otherwise arise.
 
 By default, wrapping in PonyGE2 is not used (i.e. the `MAX_WRAPS` parameter is set to 0). This can be changed with the argument:
 
