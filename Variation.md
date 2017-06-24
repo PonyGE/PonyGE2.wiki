@@ -164,6 +164,8 @@ Subtree mutation randomly selects a subtree from the overall derivation tree of 
 
 or by setting the parameter `MUTATION` to `subtree` in either a parameters file or in the params dictionary.
 
+*__NOTE__ that subtree mutation will __not__ produce invalid individuals, i.e. given a valid individual, the mutated individual is guaranteed to be valid.*
+
 *__NOTE__ that the parameter* `MUTATION_PROBABILITY` *does not apply to* `subtree` *mutation, i.e. each individual is guaranteed* `MUTATION_EVENTS` *mutation events.*
 
 ### Mutation Events
