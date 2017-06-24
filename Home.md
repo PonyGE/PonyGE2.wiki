@@ -100,6 +100,5 @@ Welcome to the PonyGE2 wiki!
    1. [[Basic Experiment Manager|Scripts#basic-experiment-manager]]
    2. [[Post-Run Analysis|Scripts#post-run-analysis]]
    3. [[GE LR Parser|Scripts#ge-lr-parser]]
-   4. [[Seeding GE Runs with Target Solutions|Scripts#seeding-ge-runs-with-target-solutions]]
 
 15.[[References]]
