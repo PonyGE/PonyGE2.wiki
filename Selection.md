@@ -1,6 +1,6 @@
-The selection process is a key step in Evolutionary Algorithms. Selection drives the search process towards specific areas of the search space. The selection process operates on a population of individuals, and produces a population of "parents". These parents are then traditionally used by variation operators (detailed in the next section).
+The selection process is a key step in Evolutionary Algorithms. Selection drives the search process towards specific areas of the search space. The selection process operates on a population of individuals, and produces a population of "parents". These parents are then traditionally used by [[variation operators|Variation]].
 
-The linear genome mapping process in Grammatical Evolution can generate "invalid" individuals. Only valid individuals are selected by default in PonyGE2, however this can be changed with the argument:
+The linear genome mapping process in Grammatical Evolution can generate [["invalid"|Representation#invalid-individuals]] individuals. Only valid individuals are selected by default in PonyGE2, however this can be changed with the argument:
 
     --invalid_selection
 
