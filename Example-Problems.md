@@ -1,12 +1,12 @@
-Seven example problems are currently provided:
+    Seven example problems are currently provided:
 
-1. String-match
-2. Regression
-3. Classification
-4. Pymax
-5. Integer sequence match
-6. Program synthesis
-7. Genetic Improvement of Regex Runtime Performance
+1. [[String-match|Example-Problems#string-match]]
+2. [[Regression|Example-Problems#regression]]
+3. [[Classification|Example-Problems#classification]]
+4. [[Pymax|Example-Problems#pymax]]
+5. [[Integer sequence match|Example-Problems#integer-sequence-match]]
+6. [[Program synthesis|Example-Problems#program-synthesis]]
+7. [[Genetic Improvement of Regex Runtime Performance|Example-Problems#genetic-improvement-of-regex-runtime-performance]]
 
 A brief description is given below of each problem, along with the command-line arguments necessary to call each problem. The developers of PonyGE2 encourage users to test out the various different operators and options available within PonyGE2 using these example problems in order to gain an appreciation of how they work.
 
@@ -84,7 +84,7 @@ The fitness function for the regex performance improvement problem has a number 
 
 To try this problem, specify the following command-line argument:
 
-    python scripts/seed_PonyGE2.py --parameters regex_improvement.txt
+    --parameters regex_improvement.txt
 
 
 # Adding New Problems
@@ -92,8 +92,8 @@ To try this problem, specify the following command-line argument:
 
 It has been made as simple as possible to add new problems to PonyGE. To add in a new problem, you will need:
 
-1. a new grammar file specific to your problem,
-2. a new fitness function (if you don't want to use a previously existing one), and
+1. a new [[grammar file|Grammars]] specific to your problem,
+2. a new [[fitness function|Evaluation#fitness-functions]] (if you don't want to use a previously existing one), and
 3. if you are doing supervised learning then you may also need to add some new datasets.
 
 A template for new fitness functions is provided in `fitness.base_ff_classes.ff_template`. This template allows for new fitness functions to be easily and quickly created in an easily compatible and extensible manner.
