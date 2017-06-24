@@ -1,14 +1,14 @@
 Welcome to the PonyGE2 wiki!
 
-1. [[Introduction]]
+1.[[Introduction]]
    1. [[Requirements|Introduction#requirements]]
    2. [[Running PonyGE2|Introduction#running-ponyge2]]
    3. [[About PonyGE|Introduction#about-ponyge2]]
 
-2. [[Evolutionary Parameters]]
+2.[[Evolutionary Parameters]]
    1. [[Adding New Parameters|Evolutionary-Parameters#adding-new-parameters]]
 
-3. [[Grammars]]
+3.[[Grammars]]
    1. [[Recursion|Grammars#recursion]]
    2. [[Writing Grammars|Grammars#writing-grammars]]
    3. [[Special Grammars: Expressions vs Code|Grammars#special-grammars-expressions-vs-code]] 
@@ -18,7 +18,7 @@ Welcome to the PonyGE2 wiki!
    5. [[Grammar Files|Grammars#grammar-files]]
    6. [[A Note on Unit Productions|Grammars#a-note-on-unit-productions]]
 
-4. [[Representation]]
+4.[[Representation]]
    1. [[Linear Genome Representation|Representation#linear-genome-representation]]
       1. [[Codon Size|Representation#codon-size]]
       2. [[Genotype-to-Phenotype Mapping Process|Representation#genotype-phenotype-mapping-process]]
@@ -27,18 +27,18 @@ Welcome to the PonyGE2 wiki!
    2. [[Derivation Tree Representation|Representation#derivation-tree-representation]]
       1. [[Context-Aware "Intelligent" Operations|Representation#context-aware-intelligent-operations]]
 
-5. [[Bloat]]
+5.[[Bloat]]
    1. [[Max Tree Depth|Bloat#max-tree-depth]]
    2. [[Max Tree Nodes|Bloat#max-tree-nodes]]
    3. [[Max Genome Length|Bloat#max-genome-length]]
 
-6. [[Search Options]]
+6.[[Search Options]]
    1. [[Search Loop and Step|Search-Options#search-loop-and-step]]
    2. [[Population Options|Search-Options#population-options]]
       1. [[Population Size|Search-Options#population-size]]
       2. [[Generations|Search-Options#generations]]
 
-7. [[Initialisation]]
+7.[[Initialisation]]
    1. [[Genome|Initialisation#genome]]
       1. [[Random|Initialisation#random]]
    2. [[Derivation Tree|Initialisation#derivation-tree]]
@@ -46,11 +46,11 @@ Welcome to the PonyGE2 wiki!
       2. [[Ramped Half-Half|Initialisation#ramped-half-half]]
       3. [[Position Independent Grow (PI Grow)|Initialisation#position-independent-grow-pi-grow]]
 
-8. [[Selection]]
+8.[[Selection]]
    1. [[Tournament|Selection#tournament]]
    2. [[Truncation|Selection#truncation]]
 
-9. [[Variation]]
+9.[[Variation]]
    1. [[Crossover|Variation#crossover]]
       1. [[Fixed Onepoint|Variation#fixed-onepoint]]
       2. [[Fixed Twopoint|Variation#fixed-twopoint]]
@@ -63,7 +63,7 @@ Welcome to the PonyGE2 wiki!
       3. [[Subtree|Variation#subtree-1]]
       4. [[Mutation Events|Variation#mutation-events]]
 
-10. [[Evaluation]]
+10.[[Evaluation]]
    1. [[Fitness Functions|Evaluation#fitness-functions]]
       1. [[Error Metrics|Evaluation#error-metrics]]
       2. [[Datasets|Evaluation#datasets]]
@@ -74,11 +74,11 @@ Welcome to the PonyGE2 wiki!
       2. [[Fitness Penalty|Evaluation#fitness-penalty]]
       3. [[Mutate Duplicates|Evaluation#mutate-duplicates]]
 
-11. [[Replacement]]
+11.[[Replacement]]
    1. [[Generational|Replacement#generational]]
    2. [[Steady State|Replacement#steady-state]]
 
-12. [[Example Problems]]
+12.[[Example Problems]]
    1. [[String-match|Example-Problems#string-match]]
    2. [[Regression|Example-Problems#regression]]
    3. [[Classification|Example-Problems#classification]]
@@ -88,7 +88,7 @@ Welcome to the PonyGE2 wiki!
    7. [[Genetic Improvement of Regex Runtime Performance|Example-Problems#genetic-improvement-of-regex-runtime-performance]]
    8. [[Adding New Problems|Example-Problems#adding-new-problems]]
 
-13. [[Seeding]]
+13.[[Seeding]]
    1. [[Seeding GE runs with Target Solutions|Seeding#seeding-ge-runs-with-target-solutions]]
       1. [[Seeding Runs with a Single Target Solution|Seeding#1-seeding-runs-with-a-single-target-solution]]
       2. [[Seeding Runs with One or More Target Solutions|Seeding#2-seeding-runs-with-one-or-more-target-solutions]]
@@ -96,9 +96,9 @@ Welcome to the PonyGE2 wiki!
       4. [[Examples|Seeding#examples]]
    2. [[Re-creating PonyGE2 Runs|Seeding#re-creating-ponyge2-runs]]
 
-14. [[Scripts]]
+14.[[Scripts]]
    1. [[Basic Experiment Manager|Scripts#basic-experiment-manager]]
    2. [[Post-Run Analysis|Scripts#post-run-analysis]]
    3. [[GE LR Parser|Scripts#ge-lr-parser]]
 
-15. [[References]]
+15.[[References]]
