@@ -1,8 +1,8 @@
 As detailed previously, there are two main ways to initialise a GE individual: by generating a genome, or by generating a derivation tree. Generation of a genome can only be done by creating a random genome string, and as such the use of genome initialisation cannot guarantee control over any aspects of the initial population. Population initialisation via derivation tree generation on the other hand allows for fine control over many aspects of the initial population, e.g. depth limits or derivation tree shape. Unlike with genome initialisation, there are a number of different ways to initialise a population using derivation trees. Currently implemented methods are detailed below.
 
-## Genome
+# Genome
 
-### Random
+## Random
 
 To generate individuals from initialised genomes, the only option currently implemented is to generate random genome strings.
 
@@ -20,11 +20,11 @@ or by setting the parameter `INIT_GENOME_LENGTH` to `[INT]` in either a paramete
 
 *__NOTE__ that random genome initialisation in Grammatical Evolution should be used with caution as poor grammar design can have a negative impact on the quality of randomly initialised solutions due to the inherent bias capabilities of GE* [[[Fagan et al., 2016|References]]; [[Nicolau & Fenton, 2016|References]]].
 
-## Derivation Tree
+# Derivation Tree
 
 There are currently three options provided in PonyGE2 for initialising a population of individuals using derivation tree methods. You can either initialise a population of random derivation trees, or you can use various "smart" initialisation methods implemented here.
 
-### Random
+## Random
 
 Random derivation tree initialisation generates individuals by randomly building derivation trees up to the specified maximum initialisation depth limit.
 
@@ -38,7 +38,7 @@ or by setting the parameter `INITIALISATION` to `uniform_tree` in either a param
 
 *__NOTE__ that randomly generated derivation trees will have a tendency towards smaller tree sizes with the use of a grammar-based mapping* [[[Fagan et al., 2016|References]]].
 
-### Ramped Half-Half
+## Ramped Half-Half
 
 Ramped Half-Half initialisation in Grammatical Evolution is often called "Sensible Initialisation" [[[Ryan and Azad, 2003|References]]]. Sensible Initialisation follows traditional GP Ramped Half-Half initialisation by initialising a population of individuals using two separate methods: `Full` and `Grow`.
 
@@ -68,7 +68,7 @@ or by setting the parameter `MIN_INIT_TREE_DEPTH` to `[INT]` in either a paramet
 
 *__NOTE__ that RHH initialisation with the use of a grammar-based mapping process such as GE can potentially result in a high number of duplicate individuals in the initial generation, resulting from a potentially high number of very small solutions* [[[Nicolau & Fenton, 2016|References]]; [[Fagan et al., 2016|References]]]. *As such, caution is advised when using RHH initialisation in grammar-based systems, as particular care needs to be given to grammar design in order to minimise this effect* [[[Fagan et al., 2016|References]]].
 
-### Position Independent Grow (PI Grow)
+## Position Independent Grow (PI Grow)
 
 Position Independent Grow (PI Grow) initialisation in Grammatical Evolution mirrors Sensible/Ramped Half-Half initialisation by initialising a population of individuals over a ramped range of depths. However, while RHH uses two separate methods `Full` and `Grow` to generate pairs of individuals at each depth, PI Grow eschews the `Full` component and only uses the `Grow` aspect. There are two further differences between traditional GP `Grow` and PI Grow [[[Fagan et al., 2016|References]]]:
 

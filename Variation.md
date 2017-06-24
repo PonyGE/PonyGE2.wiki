@@ -1,11 +1,15 @@
-Variation operators in evolutionary algorithms explore the search space by varying genetic material of individuals in order to explore new areas of the search space. There are two main types of variation operator:
+Variation operators in evolutionary algorithms explore the search space by varying genetic material of individuals in order to explore new areas of the search space. As detailed in the [[Representation|Representation]] section, PonyGE2 actively maintains two forms of genetic material for each individual throughout the evolutionary process: the [[linear genome|Representation#linear-genome-representation]], and the [[derivation tree|Representation#derivation-tree-representation]]. Variation operators in PonyGE2 operate exclusively on _one_ of these two representations, i.e. any given variation operator will operate on either the derivation tree or the linear genome. To monitor and manage this, each variation operator in PonyGE2 has a `representation` attribute which is set to either `"linear"` or `"subtree"` as appropriate.
 
-1. Crossover
-2. Mutation
+While variations are carried out exclusively on one representation at a time, both representations are maintained prior to variation. This means that a change to an individual's linear genome will see a corresponding change to their derivation tree, and vice-versa. This is done by re-mapping each individual using the new genetic material (e.g. the new genome or new derivation tree) after a complete change is made. While not strictly necessary, this allows for mixing and matching of varying types of variation operators, and allows for variation operators to be used as a toolbox (i.e. any number of variation operators can be chained in any desired order any number of times).
+
+There are two main types of variation operator:
+
+1. [[Crossover|Variation#crossover]]
+2. [[Mutation|Variation#mutation]]
 
 ## Crossover
 
-Given a parent population of individuals picked using the given selection process described in the previous section, crossover randomly selects two parents and directly swaps genetic material between them. Parents are selected from the parent population in a non-exclusive manner, i.e. it is possible to select the same parent multiple times for multiple crossover events.
+Given a parent population of individuals picked using the given [[selection process|Selection]], crossover randomly selects two parents and directly swaps genetic material between them. Parents are selected from the parent population in a non-exclusive manner, i.e. it is possible to select the same parent multiple times for multiple crossover events.
 
 Given these two parents, the crossover probability defines the probability that a given crossover operator will perform crossover on their genetic material. The probability of crossover occurring is set with the argument:
 
@@ -17,14 +21,16 @@ Unlike canonical Genetic Programming [[[Koza, 1992|References]]], crossover in G
 
 There are currently four linear genome crossover operators implemented in PonyGE2:
 
-1. Fixed Onepoint
-2. Fixed Twopoint
-3. Variable Onepoint
-4. Variable Twopoint
+1. [[Fixed Onepoint|Variation#fixed-onepoint]]
+2. [[Fixed Twopoint|Variation#fixed-twopoint]]
+3. [[Variable Onepoint|Variation#variable-onepoint]]
+4. [[Variable Twopoint|Variation#variable-twopoint]]
 
-There is also currently one derivation tree based crossover method implemented in PonyGE2.
+There is also currently one derivation tree based crossover method implemented in PonyGE2:
 
-Since linear genome crossover operators are not intelligent, i.e. crossover is applied randomly, it is therefore possible for linear crossover operators to generate invalid individuals (i.e. individuals who do not terminate mapping). In order to mitigate this issue, provision has been made in PonyGE2 to prevent crossover from generating invalid solutions. While this option is set to `False` by default, it can be selected with the argument:
+5. [[Subtree|Variation#subtree]]
+
+Since linear genome crossover operators are not [["intelligent"|Representation#context-aware-intelligent-operations]], i.e. crossover is applied randomly, it is therefore possible for linear crossover operators to generate [[invalid individuals|Representation#invalid-individuals]] (i.e. individuals who do not terminate mapping). In order to mitigate this issue, provision has been made in PonyGE2 to prevent crossover from generating invalid solutions. While this option is set to `False` by default, it can be selected with the argument:
 
     --no_crossover_invalids
 
@@ -66,8 +72,7 @@ As with all linear genome crossovers, crossover points are selected within the u
 
 ### Variable Onepoint
 
-Given two individuals, variable onepoint crossover creates two children by selecting a different point on each genome for crossover to occur. The head of genome 0 is then combined with the tail of genome 1, and the head of genome 1 is combined with the tail of genome
-0. This allows genomes to grow or shrink in length. Variable onepoint crossover can be activated with the argument:
+Given two individuals, variable onepoint crossover creates two children by selecting a different point on each genome for crossover to occur. The head of genome 0 is then combined with the tail of genome 1, and the head of genome 1 is combined with the tail of genome 0. This allows genomes to grow or shrink in length. Variable onepoint crossover can be activated with the argument:
 
     --crossover variable_onepoint
 
@@ -91,7 +96,7 @@ As with all linear genome crossovers, crossover points are selected within the u
 
 ### Subtree
 
-Given two individuals, subtree crossover creates two children by selecting candidate subtrees from both parents based on matching non-terminal nodes. The chosen subtrees are then swapped between parents, creating new children. Subtree crossover can be activated with the argument:
+Given two individuals, subtree crossover creates two children by selecting candidate subtrees from both parents based on matching non-terminal nodes in their derivation trees. The chosen subtrees are then swapped between parents, creating new children. Subtree crossover can be activated with the argument:
 
     --crossover subtree
 
@@ -105,11 +110,15 @@ or by setting the parameter `CROSSOVER` to `subtree` in either a parameters file
 
 While crossover operates on pairs of selected parents to produce new children, mutation in Grammatical Evolution operates on every individual in the child population *after* crossover has been applied. Note that this is different in implementation so canonical GP crossover and mutation, whereby a certain percentage of the population would be selected for crossover with the remaining members of the population subjected to mutation [[[Koza, 1992|References]]].
 
-There are currently two linear mutation operators and one subtree mutation operator implemented in PonyGE2.
+There are currently two linear mutation operators and one subtree mutation operator implemented in PonyGE2:
+
+1. [[Int Flip Per Codon|Variation#int-flip-per-codon]]
+2. [[Int Flip Per Ind|Variation#int-flip-per-ind]]
+3. [[Subtree|Variation#subtree-1]]
 
 *__NOTE__ that linear genome mutation operators are not intelligent, i.e. mutation is applied randomly. It is therefore possible for linear mutation operators to generate invalid individuals (i.e. individuals who do not terminate mapping).*
 
-Since linear genome mutation operators are not intelligent, i.e. mutation is applied randomly, it is therefore possible for linear mutation operators to generate invalid individuals (i.e. individuals who do not terminate mapping). In order to mitigate this issue, provision has been made in PonyGE2 to prevent mutation from generating invalid solutions. While this option is set to `False` by default, it can be selected with the argument:
+Since linear genome mutation operators are not [["intelligent"|Representation#context-aware-intelligent-operations]], i.e. mutation is applied randomly, it is therefore possible for linear mutation operators to generate [[invalid individuals|Representation#invalid-individuals]] (i.e. individuals who do not terminate mapping). In order to mitigate this issue, provision has been made in PonyGE2 to prevent mutation from generating invalid solutions. While this option is set to `False` by default, it can be selected with the argument:
 
     --no_mutation_invalids
 

@@ -25,7 +25,7 @@ Welcome to the PonyGE2 wiki!
       3. [[Wrapping|Representation#wrapping]]
       4. [[Invalid Individuals|Representation#invalid-individuals]]
    2. [[Derivation Tree Representation|Representation#derivation-tree-representation]]
-      1. [[Intelligent Operations|Representation#intelligent-operations]]
+      1. [[Context-Aware "Intelligent" Operations|Representation#context-aware-intelligent-operations]]
 
 5. [[Bloat]]
    1. [[Max Tree Depth|Bloat#max-tree-depth]]
