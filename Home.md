@@ -50,6 +50,7 @@ Welcome to the PonyGE2 wiki!
 8.[[Selection]]
    1. [[Tournament|Selection#tournament]]
    2. [[Truncation|Selection#truncation]]
+   3. [[NSGA2|Selection#nsga2]]
 
 9.[[Variation]]
    1. [[Crossover|Variation#crossover]]
@@ -89,6 +90,7 @@ Welcome to the PonyGE2 wiki!
 11.[[Replacement]]
    1. [[Generational|Replacement#generational]]
    2. [[Steady State|Replacement#steady-state]]
+   3. [[NSGA2|Replacement#nsga2]]
 
 12.[[Example Problems]]
    1. [[String-match|Example-Problems#string-match]]

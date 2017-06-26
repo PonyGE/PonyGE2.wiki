@@ -225,7 +225,7 @@ If using the command line, fitness functions can be specified with the argument:
 
 where `[FITNESS_FUNCTION_1_NAME]`, `[FITNESS_FUNCTION_1_NAME]`, etc are the names of the desired individual fitness functions. 
 
-*__NOTE__ that when specifying multiple fitness functions from the command line it is __not__ necessary to use commas or any separators between the various fitness functions. Equally, it is __not__ necessary to use any form of bracketing when specifying multiple fitness functions from the command line. the command line parser of PonyGE2 handles this automatically.*
+*__NOTE__ that when specifying multiple fitness functions from the command line it is __not__ necessary to use commas or any separators between the various fitness functions. Equally, it is __not__ necessary to use any form of bracketing when specifying multiple fitness functions from the command line. The command line parser of PonyGE2 handles this automatically.*
 
 ### Parameters File / Params Dictionary
 
@@ -257,7 +257,7 @@ With regards to the setting of default fitness values, if any single fitness val
 
 Since multiple objective optimisation creates a pareto front of individuals, standard single-objective operators which implement comparisons between individuals (e.g. selection and replacement) are not compatible with MOO problems. As such, NSGA2 has its own implementation of [[selection|Selection#nsga2]] and [[replacement|Replacement#nsga2]] operators. However, these are not set by default if multiple fitness functions are used. As with normal selection and replacement operators, MOO-compatible operators must be directly specified. 
 
-*__NOTE__ that multi-objective optimisation compatible operators require a* `multi_objective = True` *attribute. Failure to do so will result in an Error.*
+*__NOTE__ that MOO-compatible operators require a* `multi_objective = True` *attribute. Failure to do so will result in an Error.*
 
 ## Multi-Objective Statistics
 
@@ -266,7 +266,7 @@ Aside from [[selection|Selection#nsga2]] and [[replacement|Replacement#nsga2]] o
 The main differences between single objective and multiple objective statistics are:
  
 1. A single "best ever" individual is not tracked by `utilities.stats.trackers.best_ever`. Instead, the first (non-dominated) pareto front of individuals is tracked therein. This is also true for the "best_fitness" statistic, which is replaced with the "first_fronts" statistic. This new statistic tracks the number of individuals on the first (non-dominated) pareto front.
-2. Since the single objective "best_fitness" is no longer tracked, normal fitness plotting can not be done with multiple objectives. As such, fitness plotting is replaced with the plotting of all fitness values on the first (non-dominated) pareto front across each generation. Fronts are color-coordinated for visual distinction.
+2. Since the single objective "best_fitness" is no longer tracked, normal fitness plotting can not be done with multiple objectives. As such, fitness plotting is replaced with the plotting of all fitness values on the first (non-dominated) pareto front across each generation. Fronts are color-coordinated for visual distinction. Axes are automatically labelled with the respective names of the individual fitness functions.
 
    *__NOTE__ that at present fitness plotting is only enabled in PonyGe2 for problems with either one or two objectives. Problems with three or more objectives do not yet have fitness plotting enabled.*
 3. Since the single "best ever" individual is replaced with a list of all individuals on the first (non-dominated) front, saving of the single best individual with multi-objective optimisation saves a folder containing all individuals on the first front.
