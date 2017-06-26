@@ -189,6 +189,8 @@ This functionality can be quite powerful and useful, as it allows for grammars t
     <var> ::= x[<varidx>]
     <varidx> ::= GE_RANGE:dataset_n_vars
 
+This is further explained in the [[evaluation|Evaluation#dynamic-ranging-of-variables-within-the-grammar]] section.
+
 # Grammar Files
 
 All grammars are stored in the grammars folder. Grammars can be set with the argument:

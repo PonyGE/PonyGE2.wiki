@@ -36,6 +36,14 @@ If we assume the codon being read produces the integer 6, then:
 
 would select rule (2) `*`. Therefore, the non-terminal `<op>` is replaced with the terminal `*` in the derivation string. Each time a production rule has to be selected to transform a non-terminal, another codon is read. In this way the system traverses the genome.
 
+## Many-to-one Mapping
+
+Since the genotype-to-phenotype mapping process in GE uses the modulus rule to map a gene to a production choice through a given production rule, it is possible for multiple genes/codons to select the same production choice from the same production rule. For example, consider the following production rule with three production choices:
+  
+    <var> ::= x | y | z
+
+For this production rule, *any* codon `c` that has a remainder of 0 (i.e. `c % 3 = 0`) will result in the first choice (`x`) being returned. Similarly,  any codon with a remainder of 1 will return `y`, and any codon with a remainder of 2 will return `z`. This is called a "many-to-one" mapping, and is a key cornerstone of the flexibility of the genetic mapping process in GE [[[O'Neill & Ryan, 2003|References]]]. Many-to-one mapping allows for neutral mutations, degeneracy, and introns, among other things [[[O'Neill & Ryan, 2003|References]]].
+
 ## Wrapping
 
 During the genotype-to-phenotype mapping process, it is possible for the genome to run out of codons before the mapping process has terminated. In this case, a *wrapping* operator can applied which results in the mapping process re-reading the genome again from the start (i.e. wrapping past the end of the genome back to the beginning). As such, codons are reused when wrapping occurs. This is quite an unusual approach in evolutionary algorithms as it is entirely possible for certain codons to be used two or more times depending on the number of wraps specified. This technique of wrapping the individual draws inspiration from the gene-overlapping phenomenon that has been observed in many organisms [[[Lewin, 2000|References]]]. GE works with or without wrapping, and wrapping has been shown to be useful on some problems [[[O'Neill & Ryan, 2003|References]]], however, it does come at the cost of introducing functional dependencies between codons that would not otherwise arise.
