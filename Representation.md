@@ -5,7 +5,7 @@ Canonical Grammatical Evolution uses linear genomes (also called chromosomes) to
 
 PonyGE2 contains a number of operators that manage linear genomes. These are discussed in later sections.
 
-*__NOTE__ that in general the use of a linear genome does not allow for context-aware (or "intelligent") operations. Although intelligent linear genome operators exist, e.g.* [[[Byrne et al., 2009|References]]], *they are not implemented here as similar functions can be performed in a more intuitive manner using derivation-tree based operations.*
+*__NOTE__ that in general the use of a linear genome does not allow for [[context-aware (or "intelligent") operations|Representation#context-aware-intelligent-operations]]. Although intelligent linear genome operators exist, e.g.* [[[Byrne et al., 2009|References]]], *they are not implemented here as similar functions can be performed in a more intuitive manner using derivation-tree based operations.*
 
 ## Codon Size
 
