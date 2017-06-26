@@ -39,3 +39,17 @@ Selection proportion is set by default at 0.5 (i.e. return the top 50% of the po
 or by setting the parameter `SELECTION_PROPORTION` to `[NUM]` in either a parameters file or in the params dictionary, where `[NUM]` is a float between 0 and 1.
 
 *__NOTE__ that unless the specified* `SELECTION_PROPORTION` *is 1.0 (i.e. 100%), truncation selection necessarily returns a selected parent population that is smaller in size than the original population.*
+
+## NSGA2
+
+NSGA2 selection performs a pareto tournament selection on `TOURNAMENT_SIZE` individuals. Pareto selection takes into account both the pareto front of the individuals (to check for dominance) and the crowding comparison of the individuals (to ensure dispersion on the fronts). For more details on the NSGA-II operator see [[[Deb et al., 2002|References]]].
+
+Activate with:
+
+    --selection nsga2_selection
+
+or by setting the parameter `SELECTION` to `nsga2_selection` in either a parameters file or in the params dictionary.
+
+*__NOTE__ that NSGA2 selection can only be used in conjunction with [[multiple objective optimisation|Evaluation#multiple-objective-optimisation]] problems.*
+
+*__NOTE__ that multi-objective optimisation compatible operators require a* `multi_objective = True` *attribute*.

@@ -207,6 +207,72 @@ Fitness functions can be specified with the argument:
 or by setting the parameter `FITNESS_FUNCTION` to `[FITNESS_FUNCTION_NAME]` in either a parameters file or in the params dictionary, where `[FITNESS_FUNCTION_NAME]` is a string specifying the name of the desired fitness function.
 
 
+# Multiple Objective Optimisation
+
+Multiple objective optimisation (MOO) in the form of the Non-Dominated Sorting Genetic Algorithm 2 (NSGA2) [[[Deb et al., 2002|References]]] has been included with PonyGE2. The developers of PonyGE2 have sought to implement multiple objective optimisation in the simplest and most intuitive way possible. 
+
+The core concept of how MOO is implemented in PonyGE2 requires a single fitness function for each desired objective fitness. Each individual fitness function is then a standalone fitness function (i.e., PonyGE2 should be capable of being used with these fitness functions in a normal single-objective manner) with all of the structure and attributes of a standard fitness function (as detailed [[above|Evaluation#the-base-fitness-function-class]]). The user can simply then specify all desired fitness functions to be used, and PonyGE2 will automatically use NSGA2.
+
+## Specifying Multiple Fitness Functions
+
+Multiple fitness functions are specified in PonyGE2 in the same manner that single fitness functions are specified. 
+
+### Command Line
+
+If using the command line, fitness functions can be specified with the argument:
+
+    --fitness_function [FITNESS_FUNCTION_1_NAME] [FITNESS_FUNCTION_2_NAME] ...
+
+where `[FITNESS_FUNCTION_1_NAME]`, `[FITNESS_FUNCTION_1_NAME]`, etc are the names of the desired individual fitness functions. 
+
+*__NOTE__ that when specifying multiple fitness functions from the command line it is __not__ necessary to use commas or any separators between the various fitness functions. Equally, it is __not__ necessary to use any form of bracketing when specifying multiple fitness functions from the command line. the command line parser of PonyGE2 handles this automatically.*
+
+### Parameters File / Params Dictionary
+
+Unlike with the command line, when specifying multiple fitness functions from either the `algorithm.parameters.params` dictionary or from within a parameters file, it *is* necessary to place the names of each desired fitness function into a list and to use a comma to delineate between individual fitness functions. An example of this would be:
+
+    FITNESS_FUNCTION: [[FITNESS_FUNCTION_1_NAME], [FITNESS_FUNCTION_2_NAME]]
+
+where `[FITNESS_FUNCTION_1_NAME]`, `[FITNESS_FUNCTION_1_NAME]`, etc are the names of the desired individual fitness functions.
+
+*__NOTE__ that when specifying multiple fitness functions from either the params dictionary or in a parameters file that it __is__ necessary to place the desired fitness functions in a list, i.e. with bracketing and commas.*
+
+Example parameters files for multi-objective optimisation problems can be seen in the `parameters/moo` folder.
+
+## Multi-Objective Fitness Function Implementation
+
+PonyGE2 handles the use of multiple fitness functions through a dedicated base MOO fitness function, contained in `fitness.base_ff_classes.moo_ff`. When [[multiple fitness functions are specified|Evaluation#specifying-multiple-fitness-functions]], this fitness function class is automatically used as a holding class for each individual fitness function. Fitness functions are handled as a list of individual fitness function class instances. When evaluation of an individual is called, each fitness function within this list is called in turn in order to produce an array of fitness values for the given individual. Since each individual fitness function acts as a standalone fitness function, this means that *__any__* fitness function in PonyGE2 can be used as a fitness component for multiple objective optimisation.
+
+*__NOTE__ that the base MOO fitness function class automatically initialises each of the specified fitness functions during its own initialisation.*
+
+Since the base MOO fitness function class generates a list of individual (single objective) fitness functions, the base MOO fitness function does not need to inherit from the [[base fitness function class|Evaluation#the-base-fitness-function-class]] as each individual (single objective) fitness function so inherits. Since each individual fitness function inherits from the base class, the only checks that are required in the MOO fitness class pertain to its multiple objective nature and the handling of default fitness values.
+
+### Default Fitness
+
+Since the actual implementation of multiple objective optimisation in PonyGE2 is defined as a list of individual fitness functions, the [[default fitness|Evaluation#default-fitness]] must also be handled as a list. The base MOO fitness function class defines its own `default_fitness` attribute as a list of all of the individual `default_fitness` values of the individual specified fitness functions.
+
+With regards to the setting of default fitness values, if any single fitness value for any given fitness function returns a `NaN` value (i.e. the default fitness of the base class), then all fitness values for that particular individual are set to their default fitness values (i.e. all fitness are given the `default_fitness` value of their respective fitness functions). Furthermore, if any single fitness function encounters a runtime error, the entire individual is counted by the stats as a "runtime_error" individual (Note that a check is in place to ensure that violations across multiple fitness functions are not recorded more than once for a single individual).
+ 
+## Multi-Objective Operators
+
+Since multiple objective optimisation creates a pareto front of individuals, standard single-objective operators which implement comparisons between individuals (e.g. selection and replacement) are not compatible with MOO problems. As such, NSGA2 has its own implementation of [[selection|Selection#nsga2]] and [[replacement|Replacement#nsga2]] operators. However, these are not set by default if multiple fitness functions are used. As with normal selection and replacement operators, MOO-compatible operators must be directly specified. 
+
+*__NOTE__ that multi-objective optimisation compatible operators require a* `multi_objective = True` *attribute. Failure to do so will result in an Error.*
+
+## Multi-Objective Statistics
+
+Aside from [[selection|Selection#nsga2]] and [[replacement|Replacement#nsga2]] operators, one of the major distinctions between single objective optimisation and multiple-objective optimisation is how statistics are collected and reported on the population. As such, the use of multiple objective optimisation requires a dedicated statistics handler. Such a function is provided in `stats.stats.get_moo_stats`. This MOO stats parser is automatically used by PonyGE2 in the event of multiple fitness functions being used.
+
+The main differences between single objective and multiple objective statistics are:
+ 
+1. A single "best ever" individual is not tracked by `utilities.stats.trackers.best_ever`. Instead, the first (non-dominated) pareto front of individuals is tracked therein. This is also true for the "best_fitness" statistic, which is replaced with the "first_fronts" statistic. This new statistic tracks the number of individuals on the first (non-dominated) pareto front.
+2. Since the single objective "best_fitness" is no longer tracked, normal fitness plotting can not be done with multiple objectives. As such, fitness plotting is replaced with the plotting of all fitness values on the first (non-dominated) pareto front across each generation. Fronts are color-coordinated for visual distinction.
+
+   *__NOTE__ that at present fitness plotting is only enabled in PonyGe2 for problems with either one or two objectives. Problems with three or more objectives do not yet have fitness plotting enabled.*
+3. Since the single "best ever" individual is replaced with a list of all individuals on the first (non-dominated) front, saving of the single best individual with multi-objective optimisation saves a folder containing all individuals on the first front.
+4. Fitness metrics across the entire population (such as average fitness) cannot be tracked. The "ave_fitness" statistic is replaced with the "pareto_fronts" statistic. This new statistic tracks the total number of pareto fronts.
+
+
 # Multicore evaluation
 
 Evaluation of a population of individuals can be done in series (single core evaluation) or in parallel (multi core evaluation). Multicore evaluation can be activated with the argument:

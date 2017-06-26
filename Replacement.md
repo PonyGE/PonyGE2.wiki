@@ -31,3 +31,17 @@ Steady state replacement can be activated with the argument:
     --replacement steady_state
 
 or by setting the parameter `REPLACEMENT` to `steady_state` in either a parameters file or in the params dictionary.
+
+## NSGA2
+
+NSGA2 replacement replaces the old population with the new population based on crowding distance per pareto front. The crowding distance comparison of the individuals ensures dispersion on the pareto fronts. Elitism is implicitly maintained by the existance of the first pareto front. For more details on the NSGA-II operator see [[[Deb et al., 2002|References]]].
+
+Activate with:
+
+    --replacement nsga2_replacement
+
+or by setting the parameter `REPLACEMENT` to `nsga2_replacement` in either a parameters file or in the params dictionary.
+
+*__NOTE__ that NSGA2 replacement can only be used in conjunction with [[multiple objective optimisation|Evaluation#multiple-objective-optimisation]] problems.*
+
+*__NOTE__ that multi-objective optimisation compatible operators require a* `multi_objective = True` *attribute*.

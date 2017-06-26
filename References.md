@@ -15,3 +15,5 @@ Byrne, J., O'Neill, M. and Brabazon, A., 2009, "Structural and nodal mutation in
 Koza, J.R., 1992. "Genetic programming: on the programming of computers by means of natural selection (Vol. 1)". MIT press.
 
 Lewin B., 2000. "Genes VII". Oxford University Press.
+
+Deb, K., Pratap, A., Agarwal, S. and Meyarivan, T.A.M.T., 2002. "A fast and elitist multiobjective genetic algorithm: NSGA-II". IEEE Transactions on Evolutionary Computation, 6(2), pp.182-197.
