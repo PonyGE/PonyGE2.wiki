@@ -64,3 +64,20 @@ where `[TARGET_STRING]` is a string specifying the target string to be parsed by
 Alternatively, both the `GRAMMAR_FILE` and `REVERSE_MAPPING_TARGET` can be specified in either the `algorithm.parameters.params` dictionary or in a separate parameters file. An example parameters file can be seen in the parameters folder. To run this example, type:
 
     $ python scripts/GE_LR_parse.py --parameters GE_parse.txt
+
+## Grammar Analyser
+-------------------
+
+A simple grammar analyser has been provided with PonyGE2. Given a specified grammar file, this analyser will simply print out the number of unique combinations and permutations of phenotypes that are possible at a number of derivation tree depths.
+
+Only one parameter needs to be specified with the grammar analyser:
+
+    --grammar_file [FILE_NAME.bnf]
+
+where `[FILE_NAME.bnf]` is the name of the desired grammar file (including file extension).
+ 
+To run the Grammar Analyser, simply type:
+
+    $ python scripts/grammar_analyser.py --grammar_file [FILE_NAME.bnf]
+
+*__NOTE__ that parameters files cannot be specified with the grammar analyser.*
