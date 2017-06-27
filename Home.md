@@ -1,6 +1,6 @@
 Welcome to the PonyGE2 wiki!
 
-Below is an outline of the main topics detailed herein. If you feel anything in particular is missing or incorrectly described, please either [raise a new issue on GitHub](https://github.com/jmmcd/PonyGE2/issues/new) or email the developers directly. Contact details can be found in the [[introduction|Introduction]].
+Below is an outline of the main topics detailed herein. If you feel anything in particular is missing or incorrectly described, please [raise a new issue on GitHub](https://github.com/jmmcd/PonyGE2/issues/new).
 
 1.[[Introduction]]
    1. [[Requirements|Introduction#requirements]]
