@@ -17,7 +17,7 @@ The default search loop and step functions are stored in `algorithm.search_loop`
 
     --search_loop [SEARCH_LOOP]
 
-or by setting the parameter `SEARCH_LOOP` to `[SEARCH_LOOP]` in either a parameters file or in the params dictionary, where `[SEARCH_LOOP]` is the name of the desired search loop function. For example, a late-acceptance hill-climbing approach can be chosen by saying:
+or by setting the parameter `SEARCH_LOOP` to `[SEARCH_LOOP]` in either a parameters file or in the params dictionary, where `[SEARCH_LOOP]` is the name of the desired search loop function. For example, a late-acceptance hill-climbing approach (see below) can be chosen by saying:
 
     --search_loop algorithm.hill_climbing.LAHC_loop
 
@@ -53,7 +53,7 @@ Higher numbers of generations can improve performance, but will lead to longer r
 
 ## Hill-climbing
 
-A simple hill-climbing approach, and two modern variants due to Burke and Bykov, are provided in `algorithm.hill_climbing`. In simple HC, there is a single current individual (no population), and a mutation operator creates a candidate individual. If better, it replaces the current individual. In late-acceptance and step-counting hill-climbing, the replacement decision depends on whether the candidate is better than one considered some time previously, dependent on a "history length" parameter. This can allow search to escape local optima. The following arguments will select one of these methods:
+A simple hill-climbing approach, and two modern variants, are provided in `algorithm.hill_climbing`. In simple HC, there is a single current individual (no population), and a mutation operator creates a candidate individual. If better, the move is "accepted" -- the candidate replaces the current individual. In late-acceptance hill-climbing, due to [Bykov](http://www.cs.nott.ac.uk/~yxb/LAHC/LAHC-TR.pdf), and step-counting hill-climbing, due to [Bykov](http://link.springer.com/article/10.1007/s10951-016-0469-x), the acceptance decision depends on whether the candidate is better than one considered some time previously, dependent on a "history length" parameter. This can allow search to escape local optima. The following arguments will select one of these methods:
 
     --search_loop algorithm.hill_climbing.LAHC_loop
 
@@ -62,3 +62,8 @@ A simple hill-climbing approach, and two modern variants due to Burke and Bykov,
 The "history length" parameter is set as follows:
 
     --hill_climbing_history 1000
+
+Both LAHC and SCHC reduce to simple hill-climbing with a history length of 1, so for simple hill-climbing behaviour, use:
+
+    --search_loop algorithm.hill_climbing.LAHC_loop
+    --hill_climbing_history 1
