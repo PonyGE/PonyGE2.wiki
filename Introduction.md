@@ -1,4 +1,4 @@
-Grammatical Evolution (GE) is a population-based evolutionary algorithm, where a BNF-style grammar is used in the genotype to phenotype mapping process.
+Grammatical Evolution (GE) is a population-based evolutionary algorithm, where a BNF-style [[grammar|Grammars]] is used in the [[genotype-to-phenotype mapping process|Representation#genotype-phenotype-mapping-process]].
 
 PonyGE2 is an implementation of GE in Python. It's intended as an advertisement and a starting-point for those new to GE, a reference for students and researchers, a rapid-prototyping medium for our own experiments, and as a Python workout.
 
@@ -10,7 +10,7 @@ https://arxiv.org/abs/1703.08535
 
 PonyGE2 can be referenced using the following citation:
 
-        Fenton, M., McDermott, J., Fagan, D., Forstenlechner, S., Hemberg, E., and O'Neill, M. PonyGE2: Grammatical Evolution in Python. arXiv preprint, arXiv:1703.08535, 2017.
+    Fenton, M., McDermott, J., Fagan, D., Forstenlechner, S., Hemberg, E., and O'Neill, M. PonyGE2: Grammatical Evolution in Python. arXiv preprint, arXiv:1703.08535, 2017.
 
 The PonyGE2 development team can be contacted at:
 
@@ -35,7 +35,7 @@ All requirements can be satisfied with [Anaconda](https://www.continuum.io/downl
 # Running PonyGE2
 -----------------
 
-We don't provide any setup script. You can run an example problem (the default is regression, see below) just by typing:
+We don't provide any setup script. You can run an example problem (the default is [[regression|Example-Problems#regression]]) just by typing:
 
     $ cd src
     $ python ponyge.py
