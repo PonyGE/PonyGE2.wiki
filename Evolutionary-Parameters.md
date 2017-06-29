@@ -1,27 +1,72 @@
 One of the central components of PonyGE is the `algorithm.parameters.params` dictionary. This dictionary is referenced throughout the entire program and is used to streamline the whole process by keeping all optional parameters in the one place. This also means that there is little to no need for arguments to the various functions in PonyGE, as these arguments can often be read directly from the parameters dictionary. Furthermore, the parameters dictionary is used to specify and store optional functions such as `initialisation`, `crossover`, `mutation`, and `replacement`.
 
-There are three different ways to specify operational parameters with PonyGE.
+# Setting Parameters
 
-1. The first and most basic method is to modify the `algorithm.parameters.params` dictionary directly in the code. This is not encouraged, as the `algorithm.parameters.params` dictionary contains the default values for many parameters.
-2. The second method is to list your desired parameters in a specialised parameters text file. Example parameters files are located in the `parameters` folder. When using parameters files, it is necessary to specify the desired parameter file from the command line. This is done by calling
+There are three different ways to specify operational parameters with PonyGE: by editing the dictionary itself, by setting a parameters file, and by specifying parameters from the command line.
 
-        --parameters [FULL FILE NAME INCLUDING EXTENSION]
+## The Parameters Dictionary
 
-3. The third and final method is to list desired parameters from the command line. To see a list of all currently available command-line arguments implemented in the parser, type
+The most basic way to set specific parameters values in PonyGE2 is to directly modify the `algorithm.parameters.params` dictionary in the code. This is not encouraged, as the `algorithm.parameters.params` dictionary contains the default values for many parameters. As such, PonyGE2 may perform in an unpredictable manner in some cases.
 
-        $ python ponyge.py --help
+## Parameters Files
 
-*__NOTE__ that each of the above three options successively supersedes the previous ones, i.e. parameters specified in a parameters file will over-write those set in the original* `algorithm.parameters.params` *dictionary, and parameters set from the command line will over-write those set in the parameters file.*
+The most versatile and robust method for specifying desired parameters is to list your desired parameters in a specialised parameters text file. Specific parameters files can then be read in by PonyGE2, and will set any parameters specified therein.
 
-PonyGE2 automatically parses the correct path for all operators, meaning you don't have to specify the full direct path but only the name of the desired operator, e.g.
+Parameters files are simple text files (with no commenting or other documentation) that simply list all of the desired parameters to be set in the central `algorithm.parameters.params` dictionary. Parameters can be specified in a parameters file using the following formatting:
+ 
+    PARAMETER_NAME: PARAMETER_VALUE
+    
+where `PARAMETER_NAME` is the name of the desired parameter from the central `algorithm.parameters.params` dictionary to be set, and `PARAMETER_VALUE` is the desired value to be stored for that parameter.
 
-    --crossover subtree
+*__NOTE__ that each line of the parameters file should correspond with a different parameter.*
 
-instead of
+*__NOTE__ that parameter names and values must be colon-separated, i.e. each line of the parameters file will be read in as a string, and the string will be parsed based on the location of the first instance of a colon. __NOTE__ that this __does__ preclude the use of colons in parameter __names__ (i.e. the keys of the params dictionary), but that this does __not__ preclude the use of colons in the parameter __values__.*
 
-    --crossover operators.crossover.subtree
+Example parameters files are located in the `parameters` folder. When using parameters files, it is necessary to specify the desired parameter file from the command line. This is done with the argument:
 
-However, it is still possible to specify the full correct path if you so desire. Specifying the full direct path allows you to create new operators and place them wherever you like.
+    --parameters [FULL FILE NAME INCLUDING EXTENSION]
+
+## Command-Line Arguments
+
+The third and final method for setting parameters is to list desired parameters directly from the command line. PonyGE2 has an extensive command line parser, located in `utilities.algorithm.command_line_parser`. All stock parameters listed in the original `algorithm.parameters.params` dictionary can be set or changed via command line arguments. Command line arguments for all parameters are the same as the dictionary keys, except all in lower case. For example, the dictionary key for the size of the evolutionary population is `POPULATION_SIZE`. This value can be set from the command line with the argument:
+
+    --population_size [SIZE]
+    
+where `[SIZE]` is an integer specifying the desired population size.
+
+To see a list of all currently available command-line arguments implemented in the parser, type
+
+    $ python ponyge.py --help
+
+## Order of Setting Parameters
+
+Parameters are set in the `algorithm.parameters.params` dictionary in strict order based on the above three methods. Initial values are set in directly by the [[dictionary|Evolutionary-Parameters#the-parameters-dictionary]] itself. Any specified [[parameters file|Evolutionary-Parameters#parameters-files]] is then read in, and any values specified therein will over-write the values contained so far in the dictionary. Finally, any specified [[command-line arguments|Evolutionary-Parameters#command-line-arguments]] will over-write all previously set parameters. 
+
+## Path Specification
+
+The modular structure of PonyGE2 has specialised modules (folders) for each aspect of the overall system:
+
+1. [[Datasets|Evaluation#datasets]] *must* be stored in the `datasets` folder,
+2. [[Grammar files|Grammars]] *must* be stored in the `grammars` folder,
+3. [[Parameters files||Evolutionary-Parameters#parameters-files]] *must* be stored in the `parameters` folder,
+4. [[Population seeds|Seeding#2-seeding-runs-with-one-or-more-target-solutions]] *must* be stored in the `seeds` folder,
+5. [[Fitness functions|Evaluation#fitness-functions]] *must* be stored in `src.fitness`,
+6. Operators are stored in the operators folder:
+    1. [[Initialisation]] functions are stored in `src.operators.initialisation`,
+    2. [[Selection]] functions are stored in `src.operators.selection`,
+    3. [[Crossover|Variation#crossover]] functions are stored in `src.operators.crossover`,
+    4. [[Mutation|Variation#mutation]] functions are stored in `src.operators.mutation`,
+    5. [[Replacement]] functions are stored in `src.operators.replacement`.
+    
+Numbers 1-5 above are hard-coded into the PonyGE2 framework, i.e. these various components of PonyGE2 *must* be stored in their respective folders. However, optional operators have more freedom in the PonyGE2 framework (this will be explained presently).
+
+For all specified arguments listed above, PonyGE2 automatically parses the correct path. Since numbers 1-5 above are hard-coded, only the direct names of the desired modules or functions within the respective folders/modules need to be specified. For example, when specifying a grammar file, one simply needs to specify the path to the file itself *from within the `grammars` folder*, i.e. `letter.bnf` or `supervised_learning/Dow.bnf`. When specifying a fitness function, one simply needs to specify the name of the function class itself *from within the `fitness` module*, i.e. `string_match` or `supervised_learning.regression`.
+
+However, operators (as listed in point 6 above) have more freedom in where they can be saved. These operators can either be located in their respective default `operators` modules, or in any desired location within the overall PonyGE2 `src` directory. 
+
+If you are importing operators that are saved in their respective default locations, there is no need to specify the full module path; you can simply just specify the name of the desired operator function. For example, if you are seeking to use PonyGE2's built-in [[subtree crossover|Variation#subtree]], then you simply need to specify the function name itself, `subtree`, for the relevant parameter input (e.g. `CROSSOVER: subtree` in a parameters file, or `--crossover subtree` from the command line). To summarize, if a single function name is specified, PonyGE2 will attempt to load that function from its default location. 
+
+On the other hand, you can specify full module paths (from within the `src` directory) to operator functions should you so desire. This enables if you to import operators from any other location within the `src` directory. For example, if you are seeking to use PonyGE2's built-in [[Ramped Half-Half initialisation|Initialisation#ramped-half-half]] function, you can specify `operators.initialisation.rhh` for the relevant parameter input (as above). PonyGE2 will attempt to import the module directly from the full specified path, and if this fails, it will then try to import the module from the `operators` module location (taking the specified path into account).
 
 # Adding New Parameters
 -----------------------

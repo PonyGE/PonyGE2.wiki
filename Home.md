@@ -8,7 +8,13 @@ Below is an outline of the main topics detailed herein. If you feel anything in 
    3. [[About PonyGE|Introduction#about-ponyge2]]
 
 2.[[Evolutionary Parameters]]
-   1. [[Adding New Parameters|Evolutionary-Parameters#adding-new-parameters]]
+   1. [[Setting Parameters|Evolutionary-Parameters#setting-parameters]]
+      1. [[The Parameters Dictionary|Evolutionary-Parameters#the-parameters-dictionary]]
+      2. [[Parameters Files|Evolutionary-Parameters#parameters-files]]
+      3. [[Command-Line Arguments|Evolutionary-Parameters#command-line-arguments]]
+      4. [[Order of Setting Parameters|Evolutionary-Parameters#order-of-setting-parameters]]
+      5. [[Path Specification|Evolutionary-Parameters#path-specification]]
+   2. [[Adding New Parameters|Evolutionary-Parameters#adding-new-parameters]]
 
 3.[[Grammars]]
    1. [[Recursion|Grammars#recursion]]
