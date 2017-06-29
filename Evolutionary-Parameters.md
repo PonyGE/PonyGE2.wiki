@@ -48,7 +48,7 @@ The modular structure of PonyGE2 has specialised modules (folders) for each aspe
 
 1. [[Datasets|Evaluation#datasets]] *must* be stored in the `datasets` folder,
 2. [[Grammar files|Grammars]] *must* be stored in the `grammars` folder,
-3. [[Parameters files||Evolutionary-Parameters#parameters-files]] *must* be stored in the `parameters` folder,
+3. [[Parameters files|Evolutionary-Parameters#parameters-files]] *must* be stored in the `parameters` folder,
 4. [[Population seeds|Seeding#2-seeding-runs-with-one-or-more-target-solutions]] *must* be stored in the `seeds` folder,
 5. [[Fitness functions|Evaluation#fitness-functions]] *must* be stored in `src.fitness`,
 6. Operators are stored in the operators folder:
