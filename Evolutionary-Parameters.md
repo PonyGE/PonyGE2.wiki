@@ -51,22 +51,26 @@ The modular structure of PonyGE2 has specialised modules (folders) for each aspe
 3. [[Parameters files|Evolutionary-Parameters#parameters-files]] *must* be stored in the `parameters` folder,
 4. [[Population seeds|Seeding#2-seeding-runs-with-one-or-more-target-solutions]] *must* be stored in the `seeds` folder,
 5. [[Fitness functions|Evaluation#fitness-functions]] *must* be stored in `src.fitness`,
-6. Operators are stored in the operators folder:
+6. [[Error metrics|Evaluation#error-metrics]] *must* be stored in `utilities.fitness.error_metric`,
+7. Operators are typically stored in the operators folder:
     1. [[Initialisation]] functions are stored in `src.operators.initialisation`,
     2. [[Selection]] functions are stored in `src.operators.selection`,
     3. [[Crossover|Variation#crossover]] functions are stored in `src.operators.crossover`,
     4. [[Mutation|Variation#mutation]] functions are stored in `src.operators.mutation`,
     5. [[Replacement]] functions are stored in `src.operators.replacement`.
-    
-Numbers 1-5 above are hard-coded into the PonyGE2 framework, i.e. these various components of PonyGE2 *must* be stored in their respective folders. However, optional operators have more freedom in the PonyGE2 framework (this will be explained presently).
+8. [[Search framework functions|Search-Options]] are typically stored in the algorithm folder:
+    1. [[Search Loop|Search-Options#search-loop]] functions are typically stored in `src.algorithm.search_loop`,
+    2. [[Step|Search-Options#step]] functions are typically stored in `src.algorithm.step`.
 
-For all specified arguments listed above, PonyGE2 automatically parses the correct path. Since numbers 1-5 above are hard-coded, only the direct names of the desired modules or functions within the respective folders/modules need to be specified. For example, when specifying a grammar file, one simply needs to specify the path to the file itself *from within the `grammars` folder*, i.e. `letter.bnf` or `supervised_learning/Dow.bnf`. When specifying a fitness function, one simply needs to specify the name of the function class itself *from within the `fitness` module*, i.e. `string_match` or `supervised_learning.regression`. There is no need to specify the containing folder or module (e.g. `grammars` or `fitness` in the above two cases, respectively). Doing so will produce an error.
+Numbers 1-6 above are hard-coded into the PonyGE2 framework, i.e. these various components of PonyGE2 *must* be stored in their respective folders. However, optional operators have more freedom in the PonyGE2 framework (this will be explained presently).
 
-However, operators (as listed in point 6 above) have more freedom in where they can be saved. These operators can either be located in their respective default `operators` modules, or in any desired location within the overall PonyGE2 `src` directory. 
+For all specified arguments listed above, PonyGE2 automatically parses the correct path. Since numbers 1-6 above are hard-coded, only the direct names of the desired modules or functions within the respective folders/modules need to be specified. For example, when specifying a grammar file, one simply needs to specify the path to the file itself *from within the `grammars` folder*, i.e. `letter.bnf` or `supervised_learning/Dow.bnf`. When specifying a fitness function, one simply needs to specify the name of the function class itself *from within the `fitness` module*, i.e. `string_match` or `supervised_learning.regression`. There is no need to specify the containing folder or module (e.g. `grammars` or `fitness` in the above two cases, respectively). Doing so will produce an error.
+
+However, operators and search framework functions (as listed in points 7 and 8 above) have more freedom in where they can be saved. These functions can either be located in their respective default `operators` or `algorithm` modules, or in any desired location within the overall PonyGE2 `src` directory. 
 
 If you are importing operators that are saved in their respective default locations, there is no need to specify the full module path; you can simply just specify the name of the desired operator function. For example, if you are seeking to use PonyGE2's built-in [[subtree crossover|Variation#subtree]] function, then you simply need to specify the function name itself, `subtree`, for the relevant parameter input (e.g. `CROSSOVER: subtree` in a parameters file, or `--crossover subtree` from the command line). To summarize, if a single function name is specified, PonyGE2 will attempt to load that function from its default location. 
 
-On the other hand, you can specify full module paths (from within the `src` directory) to operator functions should you so desire. This enables if you to import operators from any location within the `src` directory. For example, if you are seeking to use PonyGE2's built-in [[Ramped Half-Half initialisation|Initialisation#ramped-half-half]] function, you can specify `operators.initialisation.rhh` for the relevant parameter input (as above). PonyGE2 will attempt to import the module directly from the full specified path, and if this fails, it will then try to import the module from the `operators` module location (taking the specified path into account).
+On the other hand, you can specify full module paths (from within the `src` directory) to operator or search functions should you so desire. This enables if you to import these methods from any location within the `src` directory. For example, if you are seeking to use PonyGE2's built-in [[Late-Acceptance Hill Climbing|Search-Options#hill-climbing]] function, you can specify `algorithm.hill_clilmbing.LAHC_search_loop` for the relevant parameter input (as above). PonyGE2 will attempt to import the module directly from the full specified path, and if this fails, it will then try to import the module from the `algorithm` module location (taking the specified path into account).
 
 If PonyGE2 cannot find the specified functions or modules, error reports will be printed out specifying exactly where PonyGE2 is trying to search. Should they appear, these reports should help you to diagnose what has gone awry.
 

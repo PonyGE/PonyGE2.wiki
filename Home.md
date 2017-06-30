@@ -43,9 +43,12 @@ Below is an outline of the main topics detailed herein. If you feel anything in 
 
 6.[[Search Options]]
    1. [[Search Loop and Step|Search-Options#search-loop-and-step]]
+      1. [[Search Loop|Search-Options#search-loop]]
+      2. [[Step|Search-Options#step]]
    2. [[Population Options|Search-Options#population-options]]
       1. [[Population Size|Search-Options#population-size]]
       2. [[Generations|Search-Options#generations]]
+   3. [[Hill Climbing|Search-Options#hill-climbing]]
 
 7.[[Initialisation]]
    1. [[Genome|Initialisation#genome]]
