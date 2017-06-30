@@ -75,7 +75,15 @@ Only one parameter needs to be specified with the grammar analyser:
     --grammar_file [FILE_NAME.bnf]
 
 where `[FILE_NAME.bnf]` is the name of the desired grammar file (including file extension).
+
+The number of derivation tree depths across which permutations are displayed can be set with the argument:
  
+    --permutation_ramps [INT]
+
+or by setting the parameter `PERMUTATION_RAMPS` to `[INT]` in the default params dictionary, where `[INT]` specifies the number of desired derivation tree depths.
+
+*__NOTE__ that the* `PERMUTATION_RAMPS` *parameter specifies the number of derivation tree depths across which permutations will be shown, starting from the minimum path of the grammar. It does not necessarily specify the maximum derivation tree depth that permutations are to be calculated to.*
+
 To run the Grammar Analyser, simply type:
 
     $ python scripts/grammar_analyser.py --grammar_file [FILE_NAME.bnf]
