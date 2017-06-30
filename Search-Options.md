@@ -22,8 +22,8 @@ At each generation in the main search loop, the `step` function is called, which
 
 1. [[Selection]]
 2. [[Variation]]
-  - [[Crossover|Variation#crossover]]
-  - [[Mutation|Variation#mutation]]
+   - [[Crossover|Variation#crossover]]
+   - [[Mutation|Variation#mutation]]
 3. [[Evaluation]]
 4. [[Replacement]]
 
