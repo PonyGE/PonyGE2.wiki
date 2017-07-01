@@ -111,7 +111,8 @@ Below is an outline of the main topics detailed herein. If you feel anything in 
    5. [[Integer sequence match|Example-Problems#integer-sequence-match]]
    6. [[Program synthesis|Example-Problems#program-synthesis]]
    7. [[Genetic Improvement of Regex Runtime Performance|Example-Problems#genetic-improvement-of-regex-runtime-performance]]
-   8. [[Adding New Problems|Example-Problems#adding-new-problems]]
+   8. [[Multiple Objective Optimisation|Example-Problems#multiple-objective-optimisation]]
+   9. [[Adding New Problems|Example-Problems#adding-new-problems]]
 
 13.[[Seeding]]
    1. [[Seeding GE runs with Target Solutions|Seeding#seeding-ge-runs-with-target-solutions]]
