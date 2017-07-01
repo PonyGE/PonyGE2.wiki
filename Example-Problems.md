@@ -7,7 +7,7 @@ A number of example problems are currently provided with PonyGE2:
 5. [[Integer sequence match|Example-Problems#integer-sequence-match]]
 6. [[Program synthesis|Example-Problems#program-synthesis]]
 7. [[Genetic Improvement of Regex Runtime Performance|Example-Problems#genetic-improvement-of-regex-runtime-performance]]
-8. [[]]
+8. [[Multiple Objective Optimisation|Example-Problems#multiple-objective-optimisation]]
 
 A brief description is given below of each problem, along with the command-line arguments necessary to call each problem. The developers of PonyGE2 encourage users to test out the various different operators and options available within PonyGE2 using these example problems in order to gain an appreciation of how they work.
 
