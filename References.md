@@ -17,3 +17,5 @@ Koza, J.R., 1992. "Genetic programming: on the programming of computers by means
 Lewin B., 2000. "Genes VII". Oxford University Press.
 
 Deb, K., Pratap, A., Agarwal, S. and Meyarivan, T.A.M.T., 2002. "A fast and elitist multiobjective genetic algorithm: NSGA-II". IEEE Transactions on Evolutionary Computation, 6(2), pp.182-197.
+
+Zitzler, E., Deb, K., and Thiele, L., 2000. Comparison of multiobjective evolutionary algorithms: Empirical results. Evolutionary computation 8.2 (2000): 173-195.

@@ -1,4 +1,4 @@
-Seven example problems are currently provided with PonyGE2:
+A number of example problems are currently provided with PonyGE2:
 
 1. [[String-match|Example-Problems#string-match]]
 2. [[Regression|Example-Problems#regression]]
@@ -7,6 +7,7 @@ Seven example problems are currently provided with PonyGE2:
 5. [[Integer sequence match|Example-Problems#integer-sequence-match]]
 6. [[Program synthesis|Example-Problems#program-synthesis]]
 7. [[Genetic Improvement of Regex Runtime Performance|Example-Problems#genetic-improvement-of-regex-runtime-performance]]
+8. [[]]
 
 A brief description is given below of each problem, along with the command-line arguments necessary to call each problem. The developers of PonyGE2 encourage users to test out the various different operators and options available within PonyGE2 using these example problems in order to gain an appreciation of how they work.
 
@@ -94,6 +95,22 @@ The fitness function for the regex performance improvement problem has a number 
 To try this problem, specify the following command-line argument:
 
     --parameters regex_improvement.txt
+
+
+## Multiple Objective Optimisation
+----------------------------------
+
+As detailed in the section on [[multiple objective optimisation|Evaluation#multiple-objective-optimisation]], PonyGE2 comes as standard with an implementation of NSGA2 to optimise multiple fitness functions simultaneously. 
+
+Two example problems are provided:
+1. Regression with bloat control
+
+    This example runs the standard Vladislavleva-4 [[regression|Example-Problems#regression]] example, but with a second fitness function that aims to minimise the number of nodes in the derivation tree. To try this problem, specify the following command-line argument:
+    
+        --parameters moo/regression_bloat_control.txt
+2. An example benchmark multi-objective optimisation problem from [[[Zitzler, et al.|References]]] is provided. To try this problem, specify the following command-line argument:
+
+        --parameters moo/zdt1.txt
 
 
 # Adding New Problems
