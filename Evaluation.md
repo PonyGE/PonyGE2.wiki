@@ -213,6 +213,18 @@ Multiple objective optimisation (MOO) in the form of the Non-Dominated Sorting G
 
 The core concept of how MOO is implemented in PonyGE2 requires a single fitness function for each desired objective fitness. Each individual fitness function is then a standalone fitness function (i.e., PonyGE2 should be capable of being used with these fitness functions in a normal single-objective manner) with all of the structure and attributes of a standard fitness function (as detailed [[above|Evaluation#the-base-fitness-function-class]]). The user can simply then specify all desired fitness functions to be used, and PonyGE2 will automatically use NSGA2.
 
+## Example Problems
+
+Two example problems are provided:
+1. Regression with bloat control
+
+    This example runs the standard Vladislavleva-4 [[regression|Example-Problems#regression]] example, but with a second fitness function that aims to minimise the number of nodes in the derivation tree. To try this problem, specify the following command-line argument:
+    
+        --parameters moo/regression_bloat_control.txt
+2. An example benchmark multi-objective optimisation problem from [[[Zitzler, et al.|References]]] is provided. To try this problem, specify the following command-line argument:
+
+        --parameters moo/zdt1.txt
+
 ## Specifying Multiple Fitness Functions
 
 Multiple fitness functions are specified in PonyGE2 in the same manner that single fitness functions are specified. 
