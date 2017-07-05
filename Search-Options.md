@@ -83,7 +83,7 @@ Step-Counting Hill Climbing has an additional `SCHC_COUNT_METHOD` parameter that
 
 or by setting the parameter `SCHC_COUNT_METHOD` to `[METHOD]` in either a parameters file or the parameters dictionary, where `[METHOD]` is a string specifying the desired step counting method. Currently implemented acceptable strings are:
  
-1. "all"
+1. "count_all"
     
     This is the default option, and counts all moves.
 2. "acp"
