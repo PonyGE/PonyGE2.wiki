@@ -125,8 +125,8 @@ Below is an outline of the main topics detailed herein. If you feel anything in 
 
 14.[[Scripts]]
    1. [[Basic Experiment Manager|Scripts#basic-experiment-manager]]
-   2. [[Post-Run Analysis|Scripts#post-run-analysis]]
-   3. [[GE LR Parser|Scripts#ge-lr-parser]]
-   4. [[Grammar Analyser|Scripts#grammar-analyser]]
+      1. [[Post-Run Analysis|Scripts#post-run-analysis]]
+   2. [[GE LR Parser|Scripts#ge-lr-parser]]
+   3. [[Grammar Analyser|Scripts#grammar-analyser]]
 
 15.[[References]]
