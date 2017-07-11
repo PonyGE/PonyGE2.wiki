@@ -299,7 +299,7 @@ Additionally, the number of processor cores used for multicore evaluation can be
 
 or by setting the parameter `CORES` to `[INT]` in either a parameters file or in the params dictionary, where `[INT]` is an integer which specifies the number of cores used for fitness evaluations. The default value is to use all available cores.
 
-*__NOTE__ that at present multicore evaluation does not work on Windows operating systems.*
+*__NOTE__ that multicore evaluation may require a slightly longer setup time on Windows operating systems. For more information, see the documentation string of the function* `utilities.algorithm.initialise_run.pool_init()`.
 
 *__NOTE__ that multicore evaluations may not necessarily improve computational runtime for small problems as a certain overhead is necessary to run the multicore evaluation process.*
 
