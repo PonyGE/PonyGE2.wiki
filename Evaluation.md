@@ -344,3 +344,5 @@ Individuals which have already been evaluated (i.e. duplicate individuals) are m
 or by setting the parameter `MUTATE_DUPLICATES` to `True` in either a parameters file or in the params dictionary.
 
 *__NOTE__ that the various caching options are __mutually exclusive__. For example, you cannot specify* `--mutate_duplicates` *with* `--lookup_bad_fitness`.
+
+*__NOTE__ that if a linear mutation operator is used, it is possible for PonyGE2 to get stuck in an infinite loop if* `--mutate_duplicates` *is specified.*
