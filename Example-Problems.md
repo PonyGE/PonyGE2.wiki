@@ -36,11 +36,11 @@ The default regression problem is `Vladislavleva4`, but this can be changed with
 ### Optimisation of constants
 -----------------------------
 
-When running supervised learning problems like regression and classification, PonyGE2 can attempt to optimise constants. These constants will exist in the individual's phenotype string as `c[0]`, `c[1]`, etc., so the grammar should create such terms. Then, if we set:
+When running supervised learning problems like regression and classification, PonyGE2 can attempt to optimise constants. These constants will exist in the individual's phenotype string as `c[0]`, `c[1]`, etc., so the grammar should create such terms. Then, if we specify the following argument:
 
-    --optimize_constants True
+    --optimize_constants
 
-PonyGE2 will perform a gradient descent on the values of the constants (given the data) to minimise the error (as measured by the chosen `--error_metric`). It will use [the L-BFGS-B method](https://docs.scipy.org/doc/scipy-0.19.0/reference/optimize.minimize-lbfgsb.html#optimize-minimize-lbfgsb). By default, optimisation of constants is switched off.
+or set the parameter `OPTIMIZE_CONSTANTS` to `True` in either a parameters file or the params dictionary, then PonyGE2 will perform a gradient descent on the values of the constants (given the data) to minimise the error (as measured by the chosen `--error_metric`). It will use [the L-BFGS-B method](https://docs.scipy.org/doc/scipy-0.19.0/reference/optimize.minimize-lbfgsb.html#optimize-minimize-lbfgsb). By default, optimisation of constants is switched off.
 
 ## Classification
 -----------------
