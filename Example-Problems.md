@@ -78,12 +78,13 @@ To try this problem, specify the following command-line argument:
 ## Program synthesis
 --------------------
 
-The [General Program Synthesis Benchmark Suite](http://doi.org/10.1145/2739480.2754769) is available in PonyGE2. Grammars and datasets have been provided by [HeuristicLab.CFGGP](https://github.com/t-h-e/HeuristicLab.CFGGP). The individuals produce executable Python code. **Note:** `multicore` is currently not supported for this type of problem.
+The [General Program Synthesis Benchmark Suite](http://doi.org/10.1145/2739480.2754769) is available in PonyGE2. Grammars and datasets have been provided by [HeuristicLab.CFGGP](https://github.com/t-h-e/HeuristicLab.CFGGP). The individuals produce executable Python code.
 
 To try this problem, specify the following command-line argument:
 
     --parameters progsys.txt
 
+*__NOTE__ that [[multicore evaluation|Evaluation#multicore-evaluation]] is __not__ currently supported for this type of problem.*
 
 ## Genetic Improvement of Regex Runtime Performance
 ---------------------------------------------------
@@ -96,6 +97,7 @@ To try this problem, specify the following command-line argument:
 
     --parameters regex_improvement.txt
 
+*__NOTE__ that [[multicore evaluation|Evaluation#multicore-evaluation]] is __not__ currently supported for this type of problem.*
 
 ## Multiple Objective Optimisation
 ----------------------------------
@@ -108,6 +110,8 @@ Two example problems are provided:
     This example runs the standard Vladislavleva-4 [[regression|Example-Problems#regression]] example, but with a second fitness function that aims to minimise the number of nodes in the derivation tree. To try this problem, specify the following command-line argument:
     
         --parameters moo/regression_bloat_control.txt
+
+    *__NOTE__ that it is advisable to use [[subtree mutation|Variation#subtree-1]] in combination with the [[mutate duplicates|Evaluation#mutate-duplicates]] option with this example problem.*
 2. An example benchmark multi-objective optimisation problem from [[[Zitzler, et al.|References]]] is provided. To try this problem, specify the following command-line argument:
 
         --parameters moo/zdt1.txt
