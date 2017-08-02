@@ -18,7 +18,7 @@ Parameters files are simple text files (with no commenting or other documentatio
     
 where `PARAMETER_NAME` is the name of the desired parameter from the central `algorithm.parameters.params` dictionary to be set, and `PARAMETER_VALUE` is the desired value to be stored for that parameter.
 
-*__NOTE__ that each line of the parameters file should correspond with a different parameter.*
+Entire lines can be commented out of parameters files simply by prefacing the line with a `#` symbol, as with normal Python code. The use of comments allows parameters files to be neatly and clearly organised into grouped sections if so desired. Note that blank lines in parameters files are ignored.
 
 *__NOTE__ that parameter names and values must be colon-separated, i.e. each line of the parameters file will be read in as a string, and the string will be parsed based on the location of the first instance of a colon. __NOTE__ that this __does__ preclude the use of colons in parameter __names__ (i.e. the keys of the params dictionary), but that this does __not__ preclude the use of colons in the parameter __values__.*
 
