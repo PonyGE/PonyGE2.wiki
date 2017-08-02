@@ -52,7 +52,7 @@ Below is an outline of the main topics detailed herein. If you feel anything in 
    4. [[Distributed Search|Search-Options#distributed-search]]
       1. [[Distributed Search Loop|Search-Options#distributed-search-loop]]
       2. [[Distributed Step|Search-Options#distributed-step]]
-      2. [[Agents|Search-Options#agents]]
+      3. [[Agents|Search-Options#agents]]
 
 7.[[Initialisation]]
    1. [[Genome|Initialisation#genome]]
