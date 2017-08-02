@@ -108,7 +108,7 @@ When the `MULTIAGENT` parameter is set to `True`, search_loop and step methods f
 
 ## Distributed Step
 
-In this module, for each agent in the environment, the agent will perform: sense, act and update action sequentially. These three action or modules are built in for the agents. These modules can be extended or overridden based on the type of agent required to solve a particular problem. After performing these actions
+In this module, for each agent in the environment, the agent will perform: sense, act and update action sequentially. These three action or modules are built in for the agents. These modules can be extended or overridden based on the type of agent required to solve a particular problem. After performing these actions, a list of agents is returned.
 
 ## Agent
 
