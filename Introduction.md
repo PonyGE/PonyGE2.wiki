@@ -14,7 +14,10 @@ PonyGE2 can be referenced using the following citation:
 
 The PonyGE2 development team can be contacted via [GitHub](https://github.com/jmmcd/PonyGE2/issues/new). 
 
-PonyGE2 is copyright (C) 2009-2017
+PonyGE2 is copyright (C) PonyGE2 Development Team, 2009-2021.
+
+PonyGE2 was [reviewed in GPEM Volume 22:383-385](https://link.springer.com/article/10.1007%2Fs10710-021-09409-5) by Tuong Manh Vu. Thanks for the review!
+
 
 
 # Requirements
