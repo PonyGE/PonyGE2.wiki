@@ -1,24 +1,28 @@
-As detailed previously, there are two main ways to initialise a GE individual: by generating a [[genome|Representation#linear-genome-representation]], or by generating a [[derivation tree|Representation#derivation-tree-representation]]. Generation of a genome can only be done by creating a random genome string, and as such the use of genome initialisation cannot guarantee control over any aspects of the initial population. Population initialisation via derivation tree generation on the other hand allows for fine control over many aspects of the initial population, e.g. the distribution of depth limits or derivation tree shape. Unlike with genome initialisation, there are a number of different ways to initialise a population using derivation trees. Currently implemented methods are detailed below.
+As detailed previously, there are two main ways to initialise a GE individual: by generating a [[genome|Representation#linear-genome-representation]], or by generating a [[derivation tree|Representation#derivation-tree-representation]]. Generation of a genome does not take tree size/shape into account. Population initialisation via derivation tree generation on the other hand allows for fine control over many aspects of the initial population, e.g. the distribution of depth limits or derivation tree shape. Unlike with genome initialisation, there are a number of different ways to initialise a population using derivation trees. Currently implemented methods are detailed below.
 
 # Genome
 
 ## Random
 
-To generate individuals from initialised genomes, the only option currently implemented in PonyGE2 is to generate random genome strings.
-
-Activate with:
+The simplest and worst-performing initialisation approach is to generate individuals from uniformly generated genomes. Use command-line argument:
 
     --initialisation uniform_genome
 
-or by setting the parameter `INITIALISATION` to `uniform_genome` in either a parameters file or in the params dictionary.
+or set the parameter `INITIALISATION` to `uniform_genome` in either a parameters file or in the params dictionary.
+
+*__NOTE__ that random genome initialisation in Grammatical Evolution should be used with caution as poor grammar design can have a negative impact on the quality of randomly initialised solutions due to the inherent bias capabilities of GE* [[[Fagan et al., 2016|References]]; [[Nicolau & Fenton, 2016|References]]].
+
+An improved approach, *random with valids only and no duplicates* (named RVD and described by [Nicolau](https://link.springer.com/article/10.1007/s10710-017-9309-9)) just discards invalid individuals and those with duplicate phenotypes. According to Nicolau it performs well, while still being easy to implement:
+
+    --initialisation rvd
+
+or set the parameter `INITIALISATION` to `rvd` in either a parameters file or in the params dictionary.
 
 By default in PonyGE2, genomes of length 200 codons are generated when using random genome initialisation. However, this parameter can be changed using the argument:
 
     --init_genome_length [INT]
 
 or by setting the parameter `INIT_GENOME_LENGTH` to `[INT]` in either a parameters file or in the params dictionary, where `[INT]` is an integer which specifies the length of genomes to be initialised.
-
-*__NOTE__ that random genome initialisation in Grammatical Evolution should be used with caution as poor grammar design can have a negative impact on the quality of randomly initialised solutions due to the inherent bias capabilities of GE* [[[Fagan et al., 2016|References]]; [[Nicolau & Fenton, 2016|References]]].
 
 # Derivation Tree
 
