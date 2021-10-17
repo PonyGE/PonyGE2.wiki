@@ -22,9 +22,10 @@ Below is an outline of the main topics detailed herein. If you feel anything in 
    3. [[Special Grammars: Expressions vs Code|Grammars#special-grammars-expressions-vs-code]] 
       1. [[Expressions|Grammars#expressions]]
       2. [[Code|Grammars#code]]
-   4. [[Variable Ranges in Grammars|Grammars#variable-ranges-in-grammars]]
-   5. [[Grammar Files|Grammars#grammar-files]]
-   6. [[A Note on Unit Productions|Grammars#a-note-on-unit-productions]]
+   4. [[Calling predefined functions in Grammars|Grammars#calling-predefined-functions-in-grammars]]
+   5. [[Variable Ranges in Grammars|Grammars#variable-ranges-in-grammars]]
+   6. [[Grammar Files|Grammars#grammar-files]]
+   7. [[A Note on Unit Productions|Grammars#a-note-on-unit-productions]]
 
 4.[[Representation]]
    1. [[Linear Genome Representation|Representation#linear-genome-representation]]
