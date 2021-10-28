@@ -63,7 +63,7 @@ where `[TARGET_STRING]` is a string specifying the target string to be parsed by
 
 Alternatively, both the `GRAMMAR_FILE` and `REVERSE_MAPPING_TARGET` can be specified in either the `algorithm.parameters.params` dictionary or in a separate parameters file. An example parameters file can be seen in the parameters folder. To run this example, type:
 
-    $ python scripts/GE_LR_parse.py --parameters GE_parse.txt
+    $ python scripts/GE_LR_parser.py --parameters GE_parse.txt
 
 ## Grammar Analyser
 -------------------
